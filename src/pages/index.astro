@@ -1,160 +1,350 @@
+
 ---
 import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { CATEGORIES, IMAGES, SITE } from '../data/site.ts';
 
-const title = 'Palude — Iranian Export & Wholesale Sourcing for International B2B Buyers';
+const title = 'Palude | Iranian Export Supplier & B2B Wholesale Sourcing Partner';
 const description =
-  'Palude connects international B2B importers with verified Iranian suppliers of saffron, Persian carpets, pistachios, dates, dried fruits, travertine marble, bitumen, petrochemicals and food products. Direct sourcing, export documentation, and cold-chain logistics from Iran.';
+  'Source Iranian saffron, pistachios, dates, Persian carpets, dried fruits, natural stone, bitumen and petrochemical products. Palude connects international B2B buyers with Iranian suppliers and export sourcing services.';
 
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: SITE.name,
+  name: 'Palude',
+  alternateName: 'Palude Iranian Export & Sourcing',
   url: SITE.url,
-  description: SITE.description,
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${SITE.url}/blog/?q={search_term_string}`,
-    'query-input': 'required name=search_term_string',
-  },
+  description,
+  inLanguage: 'en',
 };
+
+const processSteps = [
+  {
+    n: '01',
+    title: 'Share Your Requirements',
+    desc: 'Tell us which product you need, your required specifications, quantity and destination market.',
+  },
+  {
+    n: '02',
+    title: 'Supplier Sourcing',
+    desc: 'We identify suitable Iranian suppliers and explore product availability, specifications and commercial terms.',
+  },
+  {
+    n: '03',
+    title: 'Quotation & Samples',
+    desc: 'Review product details, packaging options, indicative pricing and sample arrangements.',
+  },
+  {
+    n: '04',
+    title: 'Quality & Preparation',
+    desc: 'Coordinate product inspection, agreed specifications, packaging and shipment preparation.',
+  },
+  {
+    n: '05',
+    title: 'Export & Delivery',
+    desc: 'Coordinate export documentation, transportation and shipment according to the agreed terms.',
+  },
+];
+
+const advantages = [
+  {
+    n: '01',
+    title: 'Direct Iranian Sourcing',
+    desc: 'Access agricultural producers, manufacturers, quarries and wholesale suppliers across Iran.',
+  },
+  {
+    n: '02',
+    title: 'Product-Specific Solutions',
+    desc: 'Sourcing requirements, grades, packaging and commercial terms are considered individually.',
+  },
+  {
+    n: '03',
+    title: 'Export Coordination',
+    desc: 'Support with export preparation, documentation coordination and shipping arrangements.',
+  },
+  {
+    n: '04',
+    title: 'One Point of Contact',
+    desc: 'Communicate your purchasing requirements through one commercial contact.',
+  },
+];
+
+const featuredLinks = [
+  {
+    href: '/export/iranian-saffron-super-negin/',
+    title: 'Iranian Super Negin Saffron',
+    desc: 'Premium saffron sourcing for wholesale and international food markets.',
+    image: IMAGES.saffron,
+    alt: 'Premium Iranian Super Negin saffron threads',
+    tag: 'AGRICULTURAL',
+  },
+  {
+    href: '/export/bulk-fandoghi-pistachios-wholesale/',
+    title: 'Iranian Pistachios',
+    desc: 'Wholesale pistachio sourcing with product specifications and packaging options.',
+    image: IMAGES.market,
+    alt: 'Iranian agricultural products for wholesale export',
+    tag: 'NUTS & DRIED FRUITS',
+  },
+  {
+    href: '/export/mazafati-dates-bulk-import/',
+    title: 'Mazafati Dates',
+    desc: 'Iranian date sourcing with attention to grading, packaging and cold-chain needs.',
+    image: IMAGES.dates,
+    alt: 'Iranian Mazafati dates for international buyers',
+    tag: 'FRESH PRODUCE',
+  },
+  {
+    href: '/export/persian-rug-9x12-hand-knotted/',
+    title: 'Persian Hand-Knotted Rugs',
+    desc: 'Traditional Persian carpet sourcing for wholesale and specialty buyers.',
+    image: IMAGES.market,
+    alt: 'Persian traditional export products',
+    tag: 'HANDICRAFTS',
+  },
+  {
+    href: '/export/iranian-polyethylene-film-grade/',
+    title: 'Iranian Polyethylene',
+    desc: 'Polyethylene sourcing for industrial and manufacturing requirements.',
+    image: IMAGES.logistics2,
+    alt: 'Industrial products and international shipping',
+    tag: 'PETROCHEMICALS',
+  },
+];
+
+const articles = [
+  {
+    href: '/blog/how-to-import-iranian-saffron-b2b-guide/',
+    title: 'How to Import Iranian Saffron: A B2B Buyer Guide',
+    desc: 'Understand saffron grades, specifications, packaging and sourcing.',
+    image: IMAGES.saffron,
+    alt: 'Iranian saffron export sourcing guide',
+  },
+  {
+    href: '/blog/iran-export-documentation-checklist/',
+    title: 'Iran Export Documentation Checklist',
+    desc: 'An overview of the documents involved in international export transactions.',
+    image: IMAGES.logistics,
+    alt: 'International freight and export documentation',
+  },
+  {
+    href: '/blog/shipping-dates-from-iran-cold-chain/',
+    title: 'Shipping Dates from Iran: Cold-Chain Logistics',
+    desc: 'Important considerations for handling and transporting Iranian dates.',
+    image: IMAGES.dates,
+    alt: 'Iranian dates prepared for export',
+  },
+];
 ---
 
 <Layout title={title} description={description} jsonLd={websiteSchema}>
   <Breadcrumbs items={[]} />
 
-  <!-- Hero -->
-  <section class="relative overflow-hidden border-b border-border">
-    <div class="absolute inset-0">
+  <!-- HERO -->
+  <section class="relative isolate overflow-hidden bg-[#101E2D] text-white">
+    <div class="absolute inset-0 -z-10">
       <img
         src={IMAGES.logistics}
-        alt="Container port handling Iranian export cargo for international B2B buyers"
-        class="h-full w-full object-cover"
+        alt="International shipping and Iranian export logistics"
+        class="h-full w-full object-cover opacity-30"
+        width="1200"
+        height="800"
         loading="eager"
-        width="940"
-        height="650"
+        fetchpriority="high"
       />
-      <div class="absolute inset-0 bg-gradient-to-r from-[hsl(158_45%_12%_0.92)] via-[hsl(158_40%_16%_0.82)] to-[hsl(158_30%_22%_0.55)]"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#101E2D] via-[#101E2D]/95 to-[#101E2D]/55"></div>
     </div>
-    <div class="container-wide relative py-20 sm:py-28">
-      <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-medium text-white backdrop-blur-sm ring-1 ring-white/20">
-        <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-        Iranian export sourcing — trusted by importers in 30+ markets
-      </p>
-      <h1 class="max-w-3xl font-display text-4xl font-extrabold leading-[1.1] text-white text-balance sm:text-5xl lg:text-6xl">
-        Source premium Iranian export products directly from verified suppliers
-      </h1>
-      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 text-pretty">
-        Palude is a B2B export desk that connects international importers with Iranian growers,
-        weavers, quarries and petrochemical producers. From <a class="font-semibold text-white underline decoration-accent decoration-2 underline-offset-4" href="/export/iranian-saffron-super-negin/">bulk Super Negin saffron for European importers</a>
-        to <a class="font-semibold text-white underline decoration-accent decoration-2 underline-offset-4" href="/export/persian-rug-9x12-hand-knotted/">hand-knotted 9x12 Persian rug sourcing</a>,
-        we handle supplier verification, export documentation, packaging and cold-chain logistics
-        from origin to your destination port.
-      </p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="/contact/" class="rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-[1.02]">
-          Request a sourcing quote
-        </a>
-        <a href="/blog/" class="rounded-lg bg-white/10 px-6 py-3 text-sm font-semibold text-white ring-1 ring-white/30 backdrop-blur-sm transition-colors hover:bg-white/20">
-          Read the B2B sourcing blog
-        </a>
+
+    <div class="container-wide grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:py-32">
+
+      <div class="max-w-3xl">
+        <div class="mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold tracking-[0.16em] text-[#D5B477]">
+          <span class="h-2 w-2 rounded-full bg-[#D5B477]"></span>
+          IRANIAN EXPORT & GLOBAL SOURCING
+        </div>
+
+        <h1 class="font-display text-4xl font-extrabold leading-[1.15] tracking-tight text-white text-balance sm:text-5xl lg:text-6xl">
+          Your Trusted Gateway to
+          <span class="text-[#D5B477]">Iranian Products</span>
+          & Global Markets
+        </h1>
+
+        <p class="mt-7 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
+          Palude connects international wholesale buyers and importers with Iranian products and sourcing opportunities. From agricultural goods and Persian handicrafts to industrial materials, we coordinate sourcing and export requirements from origin.
+        </p>
+
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a
+            href="/contact/"
+            class="inline-flex min-h-14 items-center justify-center rounded-lg bg-[#C69B58] px-8 py-4 text-sm font-bold text-[#101E2D] shadow-xl transition hover:bg-[#D8B77E]"
+          >
+            Request a Business Quote
+            <span class="ml-3 text-lg">→</span>
+          </a>
+
+          <a
+            href="/export/"
+            class="inline-flex min-h-14 items-center justify-center rounded-lg border border-white/30 bg-white/5 px-8 py-4 text-sm font-semibold text-white transition hover:bg-white/15"
+          >
+            Explore Export Products
+          </a>
+        </div>
+
+        <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-7 text-sm text-white/65">
+          <span>✓ Iranian Product Sourcing</span>
+          <span>✓ B2B Wholesale</span>
+          <span>✓ Export Coordination</span>
+        </div>
       </div>
 
-      <dl class="mt-12 grid max-w-2xl grid-cols-3 gap-6 text-white">
-        <div>
-          <dt class="text-3xl font-bold text-accent">7</dt>
-          <dd class="mt-1 text-sm text-white/80">Export product verticals</dd>
+      <div class="relative hidden lg:block">
+        <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-white/5 p-3 shadow-2xl">
+          <img
+            src={IMAGES.market}
+            alt="Iranian products and wholesale sourcing opportunities"
+            class="h-[430px] w-full rounded-xl object-cover"
+            width="940"
+            height="650"
+            loading="eager"
+          />
+          <div class="absolute inset-x-6 bottom-6 rounded-xl border border-white/20 bg-[#101E2D]/90 p-5 backdrop-blur-md">
+            <p class="text-xs font-semibold tracking-[0.18em] text-[#D5B477]">FROM IRAN TO THE WORLD</p>
+            <p class="mt-2 text-xl font-bold text-white">A Single Point for Global Sourcing</p>
+            <p class="mt-2 text-sm leading-6 text-white/65">
+              Agricultural, industrial and traditional Iranian products.
+            </p>
+          </div>
         </div>
-        <div>
-          <dt class="text-3xl font-bold text-accent">30+</dt>
-          <dd class="mt-1 text-sm text-white/80">Destination markets served</dd>
-        </div>
-        <div>
-          <dt class="text-3xl font-bold text-accent">10y</dt>
-          <dd class="mt-1 text-sm text-white/80">Iran export &amp; logistics experience</dd>
-        </div>
-      </dl>
+        <div class="absolute -right-4 -top-4 -z-10 h-32 w-32 rounded-full border border-[#D5B477]/40"></div>
+        <div class="absolute -bottom-5 -left-5 -z-10 h-28 w-28 rounded-full bg-[#C69B58]/20 blur-2xl"></div>
+      </div>
     </div>
   </section>
 
-  <!-- Intro / value proposition -->
-  <section class="container-wide py-16 sm:py-20">
-    <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+  <!-- VALUE STRIP -->
+  <section class="border-b border-border bg-background">
+    <div class="container-wide grid grid-cols-2 divide-x divide-border py-7 md:grid-cols-4">
+      {[
+        'Iranian Origin Sourcing',
+        'Wholesale Requirements',
+        'Export Documentation',
+        'International Logistics',
+      ].map((item, i) => (
+        <div class="flex items-center justify-center gap-3 px-3 py-3 text-center sm:px-5">
+          <span class="text-sm font-bold text-[#C69B58]">0{i + 1}</span>
+          <span class="text-xs font-semibold leading-5 text-foreground sm:text-sm">{item}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="container-wide py-20 sm:py-28">
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
       <div>
-        <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-accent">Why international buyers choose Palude</p>
-        <h2 class="font-display text-3xl font-bold text-foreground text-balance sm:text-4xl">
-          A single, accountable export desk for the full range of Iranian export goods
+        <p class="mb-4 text-xs font-bold tracking-[0.2em] text-[#B28A4F]">
+          ABOUT PALUDE
+        </p>
+
+        <h2 class="font-display text-3xl font-bold leading-tight text-foreground text-balance sm:text-4xl">
+          Connecting Iranian Suppliers with International Business Opportunities
         </h2>
-        <p class="mt-5 text-lg leading-relaxed text-foreground/80 text-pretty">
-          Importers face real friction when buying from Iran: fragmented suppliers, inconsistent
-          quality grading, opaque pricing, sanctions-aware payment routing, and documentation that
-          must satisfy both Iranian customs and the destination country. Palude removes that
-          friction by acting as your single point of accountability from sample to shipment.
+
+        <p class="mt-6 text-base leading-8 text-foreground/75">
+          Finding reliable suppliers, understanding product specifications and coordinating international shipments require local knowledge and commercial communication.
         </p>
-        <p class="mt-4 text-foreground/80">
-          We verify every supplier against ISO, HACCP and destination-market standards, grade
-          product against international specifications, and ship under temperature-controlled
-          conditions where the product demands it. Whether you need
-          <a class="font-medium text-primary underline decoration-primary/30 underline-offset-4" href="/export/bulk-fandoghi-pistachios-wholesale/">Iranian pistachio supplier for Russia</a>
-          quantities or a single container of
-          <a class="font-medium text-primary underline decoration-primary/30 underline-offset-4" href="/export/mazafati-dates-bulk-import/">Mazafati dates Bam vs Jiroft wholesale</a>,
-          the workflow is the same: sample, spec, contract, ship, after-sales.
+
+        <p class="mt-4 text-base leading-8 text-foreground/75">
+          Palude focuses on connecting overseas buyers with sourcing opportunities in Iran. We work across different product categories, helping buyers define requirements, explore supply options and coordinate the export process.
         </p>
+
+        <a
+          href="/about/"
+          class="mt-8 inline-flex items-center gap-3 border-b-2 border-[#C69B58] pb-2 text-sm font-bold text-foreground transition hover:text-[#B28A4F]"
+        >
+          Discover Palude
+          <span>→</span>
+        </a>
       </div>
-      <div class="overflow-hidden rounded-2xl border border-border shadow-sm">
-        <img
-          src={IMAGES.market}
-          alt="Iranian export goods at a wholesale spice and dried goods market"
-          class="h-72 w-full object-cover sm:h-80"
-          loading="lazy"
-          width="940"
-          height="650"
-        />
+
+      <div class="relative">
+        <div class="overflow-hidden rounded-2xl">
+          <img
+            src={IMAGES.logistics2}
+            alt="International freight transportation and export logistics"
+            class="h-[350px] w-full object-cover sm:h-[440px]"
+            width="940"
+            height="650"
+            loading="lazy"
+          />
+        </div>
+        <div class="absolute -bottom-6 -left-4 max-w-[260px] rounded-xl border border-border bg-background p-5 shadow-xl sm:-left-8">
+          <p class="text-xs font-bold tracking-widest text-[#B28A4F]">OUR APPROACH</p>
+          <p class="mt-2 font-display text-lg font-bold text-foreground">
+            Source. Coordinate. Export.
+          </p>
+          <p class="mt-2 text-xs leading-6 text-foreground/65">
+            A practical sourcing approach built around your purchasing requirements.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Categories grid -->
-  <section class="bg-secondary/40 py-16 sm:py-20">
+  <!-- PRODUCTS -->
+  <section class="bg-[#F4F2ED] py-20 sm:py-28">
     <div class="container-wide">
-      <div class="mb-10 max-w-2xl">
-        <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-accent">Export verticals</p>
-        <h2 class="font-display text-3xl font-bold text-foreground text-balance sm:text-4xl">
-          Seven product verticals, one Iranian export desk
-        </h2>
-        <p class="mt-4 text-foreground/80 text-pretty">
-          Each vertical links to a detailed sourcing page with grade specifications, minimum order
-          quantities, lead times, packaging, and the export documentation you will receive.
-        </p>
+      <div class="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        <div class="max-w-2xl">
+          <p class="mb-4 text-xs font-bold tracking-[0.2em] text-[#A47A40]">
+            OUR PRODUCT PORTFOLIO
+          </p>
+          <h2 class="font-display text-3xl font-bold leading-tight text-[#172536] sm:text-4xl">
+            Explore Iranian Products for Global Markets
+          </h2>
+          <p class="mt-4 text-base leading-7 text-[#172536]/65">
+            Discover our sourcing categories and explore product information, specifications and wholesale opportunities.
+          </p>
+        </div>
+
+        <a
+          href="/export/"
+          class="inline-flex items-center gap-2 text-sm font-bold text-[#172536] transition hover:text-[#A47A40]"
+        >
+          View All Categories <span>→</span>
+        </a>
       </div>
 
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {CATEGORIES.map((cat) => (
           <a
             href={cat.href}
-            class="group flex flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+            class="group overflow-hidden rounded-xl border border-[#E3DED3] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
-            <div class="relative h-48 overflow-hidden">
+            <div class="relative h-56 overflow-hidden">
               <img
                 src={cat.image}
                 alt={cat.alt}
-                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                class="h-full w-full object-cover transition duration-700 group-hover:scale-110"
                 loading="lazy"
                 width="940"
                 height="650"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent"></div>
-              <h3 class="absolute bottom-3 left-4 right-4 font-display text-lg font-bold text-white">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent"></div>
+              <h3 class="absolute bottom-5 left-5 right-5 font-display text-xl font-bold text-white">
                 {cat.label}
               </h3>
             </div>
-            <div class="flex flex-1 flex-col p-5">
-              <p class="text-sm leading-relaxed text-foreground/75">{cat.blurb}</p>
-              <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                Open sourcing guide
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform group-hover:translate-x-1"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </span>
+            <div class="p-6">
+              <p class="min-h-[72px] text-sm leading-7 text-[#172536]/70">
+                {cat.blurb}
+              </p>
+              <div class="mt-5 flex items-center justify-between border-t border-[#EAE6DE] pt-4">
+                <span class="text-xs font-bold tracking-wider text-[#A47A40]">
+                  EXPLORE CATEGORY
+                </span>
+                <span class="text-xl text-[#A47A40] transition-transform group-hover:translate-x-1">→</span>
+              </div>
             </div>
           </a>
         ))}
@@ -162,113 +352,299 @@ const websiteSchema = {
     </div>
   </section>
 
-  <!-- How it works -->
-  <section class="container-wide py-16 sm:py-20">
-    <div class="mb-10 max-w-2xl">
-      <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-accent">How Palude works</p>
-      <h2 class="font-display text-3xl font-bold text-foreground text-balance sm:text-4xl">
-        From inquiry to delivered container, in five accountable steps
+  <!-- FEATURED PRODUCTS -->
+  <section class="container-wide py-20 sm:py-28">
+    <div class="mb-12 max-w-2xl">
+      <p class="mb-4 text-xs font-bold tracking-[0.2em] text-[#B28A4F]">
+        FEATURED SOURCING OPPORTUNITIES
+      </p>
+      <h2 class="font-display text-3xl font-bold text-foreground sm:text-4xl">
+        Selected Iranian Products
       </h2>
+      <p class="mt-4 leading-7 text-foreground/70">
+        Explore selected product pages designed to help international buyers understand sourcing requirements and available product options.
+      </p>
     </div>
-    <ol class="grid gap-6 md:grid-cols-5">
-      {[
-        { n: '01', t: 'Inquiry & spec', d: 'Share grade, volume, destination port and target price. We respond within one business day.' },
-        { n: '02', t: 'Verified samples', d: 'We send lab-graded samples with COA and origin documentation for your approval.' },
-        { n: '03', t: 'Proforma & contract', d: 'Fixed-price proforma invoice, ICC Incoterms 2020 terms, and a signed sales contract.' },
-        { n: '04', t: 'Production & QC', d: 'We supervise grading, packaging and loading, with photos at each milestone.' },
-        { n: '05', t: 'Export & shipping', d: 'Customs clearance, bill of lading, and cold-chain or dry shipping to your port.' },
-      ].map((step) => (
-        <li class="rounded-xl border border-border bg-background p-5 shadow-sm">
-          <span class="font-display text-2xl font-bold text-accent">{step.n}</span>
-          <h3 class="mt-3 font-display text-base font-semibold text-foreground">{step.t}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-foreground/70">{step.d}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
 
-  <!-- Global sourcing routes (required outbound link) -->
-  <section class="bg-primary py-16 text-primary-foreground sm:py-20">
-    <div class="container-wide grid gap-10 lg:grid-cols-2 lg:items-center">
-      <div>
-        <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-accent">Global sourcing routes</p>
-        <h2 class="font-display text-3xl font-bold text-white text-balance sm:text-4xl">
-          Iran is one node in a multi-origin sourcing strategy
-        </h2>
-        <p class="mt-5 text-lg leading-relaxed text-white/85 text-pretty">
-          Many of our buyers run diversified sourcing programmes that combine Iranian origin with
-          East Asian and Middle Eastern supply. For importers building a China leg of their
-          sourcing programme, our partner portal
-          <a class="font-semibold text-white underline decoration-accent decoration-2 underline-offset-4" href="https://www.shanghaicity.ir/import-from-shanghai" target="_blank" rel="noopener">Import from Shanghai — sourcing guide</a>
-          covers supplier verification, MOQ negotiation and consolidated LCL shipping out of
-          Shanghai. For overland trade into Iraq, the
-          <a class="font-semibold text-white underline decoration-accent decoration-2 underline-offset-4" href="https://www.erbilcity.ir/%d9%87%d8%aa%d9%84-%d8%a2%d9%86%d8%a7-%d8%a7%d8%b1%d9%88%d9%85%db%8c%d9%87%d8%9b-%d8%a7%d9%82%d8%a7%d9%85%d8%aa%da%af%d8%a7%d9%87-%d8%aa%d8%ac%d8%a7%d8%b1-%d8%b9%d8%b1%d8%a7%d9%82%db%8c/" target="_blank" rel="noopener">Erbil trade hotel — Iraq business accommodation</a>
-          guide is a practical base for buyers visiting Erbil to inspect Iranian goods re-exported
-          through the Kurdistan region.
-        </p>
-        <p class="mt-4 text-white/85">
-          Inside Iran, our most requested routes are
-          <a class="font-semibold text-white underline decoration-accent decoration-2 underline-offset-4" href="/export/iranian-saffron-super-negin/">bulk Super Negin saffron for European importers</a>,
-          <a class="font-semibold text-white underline decoration-accent decoration-2 underline-offset-4" href="/export/persian-rug-9x12-hand-knotted/">hand-knotted 9x12 Persian rug sourcing guide</a>,
-          <a class="font-semibold text-white underline decoration-accent decoration-2 underline-offset-4" href="/export/bulk-fandoghi-pistachios-wholesale/">Iranian pistachio supplier for Russia</a>,
-          and <a class="font-semibold text-white underline decoration-accent decoration-2 underline-offset-4" href="/export/iranian-polyethylene-film-grade/">Iranian polyethylene film grade supplier</a> volumes for converters in South Asia.
-        </p>
-      </div>
-      <div class="overflow-hidden rounded-2xl shadow-xl">
-        <img
-          src={IMAGES.logistics2}
-          alt="Container ships docked at terminal ready for Iranian export loading"
-          class="h-72 w-full object-cover sm:h-80"
-          loading="lazy"
-          width="940"
-          height="650"
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- Blog teaser -->
-  <section class="container-wide py-16 sm:py-20">
-    <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
-      <div class="max-w-2xl">
-        <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-accent">B2B sourcing knowledge</p>
-        <h2 class="font-display text-3xl font-bold text-foreground text-balance sm:text-4xl">
-          Practical guides for importing from Iran
-        </h2>
-      </div>
-      <a href="/blog/" class="link-underline text-sm font-semibold text-primary">All sourcing guides</a>
-    </div>
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {[
-        { href: '/blog/how-to-import-iranian-saffron-b2b-guide/', title: 'How to import Iranian saffron: a B2B guide for European buyers', img: IMAGES.saffron, alt: 'Iranian Super Negin saffron threads in a wooden spoon' },
-        { href: '/blog/iran-export-documentation-checklist/', title: 'Iran export documentation checklist for international buyers', img: IMAGES.logistics, alt: 'Shipping containers and documentation for Iranian exports' },
-        { href: '/blog/shipping-dates-from-iran-cold-chain/', title: 'Shipping dates from Iran: cold-chain logistics for Mazafati', img: IMAGES.dates, alt: 'Fresh Mazafati dates ready for cold-chain export from Iran' },
-      ].map((post) => (
-        <a href={post.href} class="group flex flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg">
-          <div class="h-44 overflow-hidden">
-            <img src={post.img} alt={post.alt} class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" width="940" height="650" />
+      {featuredLinks.map((product) => (
+        <a
+          href={product.href}
+          class="group overflow-hidden rounded-xl border border-border bg-background transition hover:-translate-y-1 hover:shadow-xl"
+        >
+          <div class="relative h-56 overflow-hidden">
+            <img
+              src={product.image}
+              alt={product.alt}
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+              loading="lazy"
+              width="940"
+              height="650"
+            />
+            <span class="absolute left-4 top-4 rounded-md bg-[#101E2D]/90 px-3 py-2 text-[10px] font-bold tracking-widest text-[#E1C18A]">
+              {product.tag}
+            </span>
           </div>
-          <div class="p-5">
-            <h3 class="font-display text-base font-semibold leading-snug text-foreground">{post.title}</h3>
+          <div class="p-6">
+            <h3 class="font-display text-xl font-bold text-foreground">
+              {product.title}
+            </h3>
+            <p class="mt-3 text-sm leading-7 text-foreground/65">
+              {product.desc}
+            </p>
+            <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#A47A40]">
+              View Product Details <span>→</span>
+            </span>
           </div>
         </a>
       ))}
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="container-wide pb-20">
-    <div class="overflow-hidden rounded-3xl border border-border bg-secondary/60 px-6 py-12 text-center sm:px-12 sm:py-16">
-      <h2 class="font-display text-3xl font-bold text-foreground text-balance sm:text-4xl">
-        Send us your grade, volume and destination port
-      </h2>
-      <p class="mx-auto mt-4 max-w-2xl text-foreground/75 text-pretty">
-        We respond within one business day with verified supplier options, indicative pricing, and
-        a draft proforma invoice. No brokerage fees on the buyer side.
+  <!-- ADVANTAGES -->
+  <section class="bg-[#101E2D] py-20 text-white sm:py-28">
+    <div class="container-wide">
+      <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <div>
+          <p class="mb-4 text-xs font-bold tracking-[0.2em] text-[#D5B477]">
+            WHY WORK WITH PALUDE
+          </p>
+          <h2 class="font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
+            A Practical Approach to Iranian B2B Sourcing
+          </h2>
+          <p class="mt-6 text-base leading-8 text-white/65">
+            International procurement involves more than finding a product. Buyers need clear specifications, supplier communication, commercial coordination and a practical shipping plan.
+          </p>
+          <a
+            href="/contact/"
+            class="mt-8 inline-flex rounded-lg bg-[#C69B58] px-7 py-4 text-sm font-bold text-[#101E2D] transition hover:bg-[#D8B77E]"
+          >
+            Discuss Your Requirements
+          </a>
+        </div>
+
+        <div class="grid gap-0 sm:grid-cols-2">
+          {advantages.map((item) => (
+            <div class="border-b border-white/15 p-6 sm:border-l sm:first:border-l-0">
+              <span class="font-display text-3xl font-bold text-[#D5B477]">{item.n}</span>
+              <h3 class="mt-5 text-lg font-bold text-white">{item.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-white/60">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="container-wide py-20 sm:py-28">
+    <div class="mx-auto mb-14 max-w-2xl text-center">
+      <p class="mb-4 text-xs font-bold tracking-[0.2em] text-[#B28A4F]">
+        OUR WORKFLOW
       </p>
-      <a href="/contact/" class="mt-8 inline-flex rounded-lg bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow">
-        Request a sourcing quote
+      <h2 class="font-display text-3xl font-bold text-foreground sm:text-4xl">
+        How to Source Products from Iran
+      </h2>
+      <p class="mt-5 leading-7 text-foreground/70">
+        A clear process to move from your initial purchasing request to an agreed export arrangement.
+      </p>
+    </div>
+
+    <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+      {processSteps.map((step) => (
+        <li class="relative rounded-xl border border-border bg-background p-6 transition hover:border-[#C69B58] hover:shadow-lg">
+          <span class="font-display text-4xl font-extrabold text-[#C69B58]">
+            {step.n}
+          </span>
+          <h3 class="mt-5 font-display text-lg font-bold text-foreground">
+            {step.title}
+          </h3>
+          <p class="mt-3 text-sm leading-7 text-foreground/65">
+            {step.desc}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- GLOBAL TRADE -->
+  <section class="bg-[#F4F2ED] py-20 sm:py-24">
+    <div class="container-wide grid items-center gap-12 lg:grid-cols-2">
+      <div class="overflow-hidden rounded-2xl">
+        <img
+          src={IMAGES.logistics2}
+          alt="Global cargo shipping and international export transportation"
+          class="h-[330px] w-full object-cover sm:h-[420px]"
+          loading="lazy"
+          width="940"
+          height="650"
+        />
+      </div>
+
+      <div>
+        <p class="mb-4 text-xs font-bold tracking-[0.2em] text-[#A47A40]">
+          INTERNATIONAL TRADE
+        </p>
+        <h2 class="font-display text-3xl font-bold leading-tight text-[#172536] sm:text-4xl">
+          From Iranian Suppliers to International Buyers
+        </h2>
+        <p class="mt-6 leading-8 text-[#172536]/70">
+          Iran offers a diverse range of agricultural, industrial and traditional products for international trade. Each product requires its own sourcing strategy, quality requirements, packaging and transportation arrangements.
+        </p>
+        <p class="mt-4 leading-8 text-[#172536]/70">
+          Palude helps buyers explore Iranian supply opportunities and coordinate the commercial and logistical requirements of their purchasing projects.
+        </p>
+        <a
+          href="/contact/"
+          class="mt-8 inline-flex items-center gap-3 rounded-lg bg-[#172536] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#2A4058]"
+        >
+          Start a Sourcing Inquiry <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KNOWLEDGE CENTER -->
+  <section class="container-wide py-20 sm:py-28">
+    <div class="mb-12 flex flex-wrap items-end justify-between gap-5">
+      <div class="max-w-2xl">
+        <p class="mb-4 text-xs font-bold tracking-[0.2em] text-[#B28A4F]">
+          KNOWLEDGE & INSIGHTS
+        </p>
+        <h2 class="font-display text-3xl font-bold text-foreground sm:text-4xl">
+          International Import & Export Guides
+        </h2>
+        <p class="mt-4 leading-7 text-foreground/70">
+          Practical information for importers interested in Iranian products, export documentation and international shipping.
+        </p>
+      </div>
+
+      <a
+        href="/blog/"
+        class="text-sm font-bold text-[#A47A40] hover:underline"
+      >
+        Visit Knowledge Center →
       </a>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {articles.map((post) => (
+        <a
+          href={post.href}
+          class="group overflow-hidden rounded-xl border border-border bg-background transition hover:-translate-y-1 hover:shadow-lg"
+        >
+          <div class="h-52 overflow-hidden">
+            <img
+              src={post.image}
+              alt={post.alt}
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+              loading="lazy"
+              width="940"
+              height="650"
+            />
+          </div>
+          <div class="p-6">
+            <h3 class="font-display text-lg font-bold leading-7 text-foreground">
+              {post.title}
+            </h3>
+            <p class="mt-3 text-sm leading-7 text-foreground/65">
+              {post.desc}
+            </p>
+            <span class="mt-5 inline-flex text-sm font-bold text-[#A47A40]">
+              Read Article →
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-[#F4F2ED] py-20">
+    <div class="container-wide grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <p class="mb-4 text-xs font-bold tracking-[0.2em] text-[#A47A40]">
+          FREQUENTLY ASKED QUESTIONS
+        </p>
+        <h2 class="font-display text-3xl font-bold leading-tight text-[#172536] sm:text-4xl">
+          Questions About Sourcing from Iran
+        </h2>
+        <p class="mt-5 leading-7 text-[#172536]/65">
+          Important information for international wholesale buyers considering Iranian suppliers.
+        </p>
+        <a href="/contact/" class="mt-7 inline-flex font-bold text-[#A47A40] hover:underline">
+          Ask Your Question →
+        </a>
+      </div>
+
+      <div class="space-y-3">
+        {[
+          {
+            q: 'What products can I source through Palude?',
+            a: 'Palude covers multiple Iranian product categories, including saffron, pistachios, dates, dried fruits, Persian carpets, natural stone, bitumen and petrochemical products. Availability depends on the specific product and sourcing requirements.',
+          },
+          {
+            q: 'Can international buyers request wholesale quantities?',
+            a: 'Yes. Buyers can submit their required quantity, product specifications, packaging preferences and destination market for an individual sourcing assessment.',
+          },
+          {
+            q: 'Can I receive product specifications and samples?',
+            a: 'Product specifications and sample arrangements can be discussed during the sourcing process, subject to product availability and supplier conditions.',
+          },
+          {
+            q: 'Does Palude coordinate export documentation and shipping?',
+            a: 'Export documentation and transportation coordination can be discussed according to the product, origin, destination, applicable regulations and agreed commercial terms.',
+          },
+          {
+            q: 'How can I request a quotation?',
+            a: 'Use the contact page to submit your product name, required quantity, specifications and destination country. Providing complete requirements helps us assess your inquiry.',
+          },
+        ].map((faq) => (
+          <details class="group rounded-xl border border-[#E3DED3] bg-white p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold text-[#172536]">
+              {faq.q}
+              <span class="shrink-0 text-xl font-normal text-[#A47A40] transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-4 border-t border-[#EAE6DE] pt-4 text-sm leading-8 text-[#172536]/70">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="container-wide py-20 sm:py-28">
+    <div class="relative overflow-hidden rounded-2xl bg-[#101E2D] px-6 py-16 text-center text-white sm:px-12 sm:py-20">
+      <div class="absolute -right-20 -top-20 h-64 w-64 rounded-full border border-[#D5B477]/20"></div>
+      <div class="absolute -bottom-32 -left-20 h-80 w-80 rounded-full border border-[#D5B477]/20"></div>
+
+      <div class="relative mx-auto max-w-3xl">
+        <p class="mb-5 text-xs font-bold tracking-[0.2em] text-[#D5B477]">
+          LET'S BUILD A BUSINESS CONNECTION
+        </p>
+        <h2 class="font-display text-3xl font-extrabold leading-tight text-white sm:text-5xl">
+          Looking for Reliable Iranian Product Suppliers?
+        </h2>
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-8 text-white/70">
+          Tell us what you need, how much you need and where you want it delivered. Let's explore the right sourcing opportunity for your business.
+        </p>
+        <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center rounded-lg bg-[#C69B58] px-9 py-4 text-sm font-bold text-[#101E2D] transition hover:bg-[#D8B77E]"
+          >
+            Request a Quote →
+          </a>
+          <a
+            href="/export/"
+            class="inline-flex items-center justify-center rounded-lg border border-white/30 px-9 py-4 text-sm font-bold text-white transition hover:bg-white/10"
+          >
+            Explore Products
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 </Layout>
