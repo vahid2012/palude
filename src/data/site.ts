@@ -16,8 +16,8 @@ export const SITE = {
   whatsapp: '989143403431',
   telegram: '',
 
-  instagram: 'vahid.gholipour2026',
-  instagramUrl: 'https://instagram.com/vahid.gholipour2026',
+  instagram: 'iran.sourcing.hub',
+  instagramUrl: 'https://instagram.com/iran.sourcing.hub',
 
   address: 'Urmia, West Azerbaijan, Iran',
 
