@@ -1,3 +1,4 @@
+
 ---
 import '@/styles/globals.css';
 import SeoMeta from '../components/SeoMeta.astro';
@@ -36,44 +37,69 @@ const {
   showFooter = true,
 } = Astro.props;
 
+const siteUrl = SITE.url.replace(/\/+$/, '');
+
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${siteUrl}/#organization`,
   name: SITE.name,
-  url: SITE.url,
+  url: `${siteUrl}/`,
   description: SITE.description,
-  foundingDate: String(SITE.founded),
-  areaServed: 'Worldwide',
+  ...(SITE.founded ? { foundingDate: String(SITE.founded) } : {}),
+  areaServed: {
+    '@type': 'Place',
+    name: 'Worldwide',
+  },
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Urmia',
     addressRegion: 'West Azerbaijan',
     addressCountry: 'IR',
   },
-  contactPoint: [
-    {
-      '@type': 'ContactPoint',
-      contactType: 'sales',
-      telephone: SITE.phoneE164,
-      availableLanguage: ['English', 'Persian'],
-    },
-  ],
-  sameAs: [SITE.instagramUrl],
+  contactPoint: SITE.phoneE164
+    ? [
+        {
+          '@type': 'ContactPoint',
+          contactType: 'sales',
+          telephone: SITE.phoneE164,
+          availableLanguage: ['English', 'Persian'],
+          areaServed: 'Worldwide',
+        },
+      ]
+    : undefined,
+  sameAs: [SITE.instagramUrl].filter(Boolean),
 };
 
-const allSchemas = jsonLd
-  ? Array.isArray(jsonLd)
-    ? [organizationSchema, ...jsonLd]
-    : [organizationSchema, jsonLd]
-  : [organizationSchema];
+const allSchemas = [
+  organizationSchema,
+  ...(jsonLd
+    ? Array.isArray(jsonLd)
+      ? jsonLd
+      : [jsonLd]
+    : []),
+];
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- ✅ Google Site Verification -->
-    <meta name="google-site-verification" content="dj9dlULLl5GZOKFgvrcNXpopVVlhhu4VVS6R6fCR1D4" />
-    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101E2D" />
+    <meta name="color-scheme" content="light" />
+
+    <!-- Search engine verification -->
+    <meta
+      name="google-site-verification"
+      content="dj9dlULLl5GZOKFgvrcNXpopVVlhhu4VVS6R6fCR1D4"
+    />
+
+    <!-- Brand identity -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+
+    <!-- SEO metadata -->
     <SeoMeta
       title={title}
       description={description}
@@ -87,12 +113,30 @@ const allSchemas = jsonLd
       author={author}
     />
   </head>
-  <body class="flex min-h-screen flex-col bg-background">
+
+  <body class="flex min-h-screen flex-col bg-background antialiased">
+
+    <!-- Accessibility -->
+    <a
+      href="#main-content"
+      class="sr-only z-[100] rounded-md bg-primary p-3 text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+    >
+      Skip to main content
+    </a>
+
+    <!-- Global Header -->
     {showHeader && <Header />}
-    <main class="flex-1">
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1" tabindex="-1">
       <slot />
     </main>
+
+    <!-- Global Footer -->
     {showFooter && <Footer />}
+
+    <!-- Floating Contact -->
     <FloatingContact />
+
   </body>
 </html>
