@@ -1,47 +1,66 @@
+
 ---
-import { SITE, MAIN_NAV, CATEGORIES } from '../data/site.ts';
+import { SITE, CATEGORIES } from '../data/site.ts';
 import Logo from './Logo.astro';
+
 const year = new Date().getFullYear();
 ---
 
 <footer class="mt-20 border-t border-border bg-secondary/40">
   <div class="container-wide py-14">
     <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-      <div class="lg:col-span-1">
-        <a href="/" class="flex items-center gap-2.5" aria-label={`${SITE.name} homepage`}>
+
+      <!-- Brand -->
+      <div>
+        <a
+          href="/"
+          class="flex items-center gap-2.5"
+          aria-label={`${SITE.name} homepage`}
+        >
           <Logo />
           <span class="font-display text-lg font-extrabold tracking-tight text-foreground">
-            {SITE.name}<span class="text-accent">.ir</span>
+            {SITE.name}
           </span>
         </a>
+
         <p class="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-          {SITE.tagline}. Verified Iranian suppliers, export documentation, and cold-chain
-          logistics for international B2B buyers.
+          {SITE.tagline}. Connecting international buyers with Iranian
+          products and sourcing opportunities through direct B2B inquiries.
         </p>
-        <p class="mt-4 text-sm text-muted-foreground">
-          {SITE.address}
-        </p>
+
+        {SITE.address && (
+          <p class="mt-4 text-sm leading-relaxed text-muted-foreground">
+            {SITE.address}
+          </p>
+        )}
       </div>
 
+      <!-- Categories -->
       <div>
         <h2 class="text-sm font-semibold uppercase tracking-wider text-foreground">
           Export Categories
         </h2>
+
         <ul class="mt-4 space-y-2.5">
-          {CATEGORIES.map((c) => (
+          {CATEGORIES.map((category) => (
             <li>
-              <a href={c.href} class="text-sm text-muted-foreground transition-colors hover:text-primary">
-                {c.label}
+              <a
+                href={category.href}
+                class="text-sm text-muted-foreground transition-colors hover:text-primary"
+              >
+                {category.label}
               </a>
             </li>
           ))}
         </ul>
       </div>
 
+      <!-- Company -->
       <div>
         <h2 class="text-sm font-semibold uppercase tracking-wider text-foreground">
           Company
         </h2>
+
         <ul class="mt-4 space-y-2.5">
           <li><a href="/" class="text-sm text-muted-foreground transition-colors hover:text-primary">Home</a></li>
           <li><a href="/about/" class="text-sm text-muted-foreground transition-colors hover:text-primary">About Palude</a></li>
@@ -56,33 +75,72 @@ const year = new Date().getFullYear();
         </ul>
       </div>
 
+      <!-- Contact -->
       <div>
         <h2 class="text-sm font-semibold uppercase tracking-wider text-foreground">
           Contact
         </h2>
-        <ul class="mt-4 space-y-2.5 text-sm">
-          <li>
-            <a href={`tel:${SITE.phoneE164}`} class="text-muted-foreground transition-colors hover:text-primary">
-              Phone / WhatsApp: {SITE.phoneDisplay}
-            </a>
-          </li>
-          <li>
-            <a href={`https://t.me/${SITE.telegram}`} class="text-muted-foreground transition-colors hover:text-primary" target="_blank" rel="noopener">
-              Telegram: {SITE.phoneDisplay}
-            </a>
-          </li>
-          <li>
-            <a href={SITE.instagramUrl} class="text-muted-foreground transition-colors hover:text-primary" target="_blank" rel="noopener">
-              Instagram: @{SITE.instagram}
+
+        <ul class="mt-4 space-y-3 text-sm">
+          {SITE.phoneE164 && (
+            <li>
+              <a
+                href={`tel:${SITE.phoneE164}`}
+                class="text-muted-foreground transition-colors hover:text-primary"
+              >
+                Phone: {SITE.phoneDisplay}
+              </a>
+            </li>
+          )}
+
+          {SITE.telegram && (
+            <li>
+              <a
+                href={`https://t.me/${String(SITE.telegram).replace(/^@/, '')}`}
+                class="text-muted-foreground transition-colors hover:text-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Telegram: @{String(SITE.telegram).replace(/^@/, '')}
+              </a>
+            </li>
+          )}
+
+          {SITE.instagramUrl && (
+            <li>
+              <a
+                href={SITE.instagramUrl}
+                class="text-muted-foreground transition-colors hover:text-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram: @{SITE.instagram}
+              </a>
+            </li>
+          )}
+
+          <li class="pt-2">
+            <a
+              href="/request-a-quote/"
+              class="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 font-semibold text-primary-foreground transition-colors hover:opacity-90"
+            >
+              Request a B2B Quote
             </a>
           </li>
         </ul>
       </div>
+
     </div>
 
-    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
-      <p>&copy; {year} {SITE.name}. All rights reserved. Iranian export sourcing for international B2B buyers.</p>
-      <p>Exports compliant with applicable Iranian trade regulations.</p>
+    <!-- Copyright -->
+    <div class="mt-12 flex flex-col items-start justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
+      <p>
+        &copy; {year} {SITE.name}. All rights reserved.
+      </p>
+
+      <p>
+        Iranian Export Sourcing &amp; International B2B Trade
+      </p>
     </div>
   </div>
 </footer>
