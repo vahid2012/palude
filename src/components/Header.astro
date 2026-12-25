@@ -11,6 +11,7 @@ const isActive = (href: string) => {
 };
 
 const navigation = MAIN_NAV.slice(1);
+const whatsappUrl = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('Hello Palude, I would like to discuss a business enquiry.')}`;
 ---
 
 <header class="sticky top-0 z-50 border-b border-[#E7E5DF] bg-white/95 shadow-sm backdrop-blur-xl">
@@ -25,12 +26,8 @@ const navigation = MAIN_NAV.slice(1);
       <div class="flex items-center gap-5">
         <span class="text-[#D5B477]">Wholesale & Export Inquiries</span>
         {SITE.phoneE164 && (
-          <a
-            href={`tel:${SITE.phoneE164}`}
-            class="transition hover:text-[#D5B477]"
-            aria-label="Call Palude"
-          >
-            Contact Sales →
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-1.5 font-bold text-[#082B18] transition hover:bg-[#49E184]" aria-label="Chat with Palude on WhatsApp">
+            <span aria-hidden="true">◉</span> WhatsApp Us ↗
           </a>
         )}
       </div>
@@ -91,9 +88,11 @@ const navigation = MAIN_NAV.slice(1);
           aria-current={isActive(item.href) ? 'page' : undefined}
           class:list={[
             'whitespace-nowrap rounded-md px-3 py-3 text-[13px] font-semibold transition-colors',
-            isActive(item.href)
-              ? 'bg-[#F4F2ED] text-[#A47A40]'
-              : 'text-[#344354] hover:bg-[#F4F2ED] hover:text-[#A47A40]',
+            item.href === '/iran-market-entry/'
+              ? 'rounded-full border border-[#C69B58] bg-[#FFF4D9] px-4 text-[#79531F] shadow-sm hover:bg-[#FCE7B5] hover:text-[#563A15]'
+              : isActive(item.href)
+                ? 'bg-[#F4F2ED] text-[#A47A40]'
+                : 'text-[#344354] hover:bg-[#F4F2ED] hover:text-[#A47A40]',
           ]}
         >
           {item.label}
@@ -217,15 +216,10 @@ const navigation = MAIN_NAV.slice(1);
         About Palude
       </a>
 
-      {SITE.phoneE164 && (
-        <a
-          href={`tel:${SITE.phoneE164}`}
-          class="flex items-center gap-3 rounded-lg border border-[#E7E5DF] px-4 py-3 text-sm font-semibold text-[#101E2D]"
-        >
-          <span class="text-[#A47A40]">☎</span>
-          Call Palude Sales
-        </a>
-      )}
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 rounded-xl bg-[#25D366] px-4 py-3.5 text-sm font-extrabold text-[#073B20] shadow-sm transition hover:bg-[#49E184]">
+        <span aria-hidden="true">◉</span>
+        Chat with Palude on WhatsApp ↗
+      </a>
 
       <a
         href="/request-a-quote/"
