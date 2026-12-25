@@ -1,6 +1,6 @@
 ---
 title: "Urmia Apple Export Wholesale: Premium Iranian Apples for Global B2B Buyers"
-description: "Source bulk Urmia apples direct from Iran's top apple-producing region. Red Delicious and Golden Delicious mountain apples, 450,000+ tonnes annual production, cold-storage supply until May, export-grade 70%+ coloration, HS 08133000."
+description: "Source bulk Urmia apples direct from Iran's top apple-producing region. Red Delicious and Golden Delicious mountain apples, 450,000+ tonnes annual production, cold-storage supply until May, export-grade 70%+ coloration, indicative HS 080810 for fresh apples."
 h1: "Urmia Apple Export Wholesale: Premium Iranian Apples for Global B2B Buyers"
 category: "Urmia Apples"
 keywords:
@@ -78,7 +78,7 @@ The packaging format is quoted as a line item on the proforma, and the per-carto
 
 ## Cold-chain logistics and the HS code
 
-Urmia apples ship under HS code **08133000** (apples, dried — note: fresh apples ship under HS 080810, which is the fresh-apple HS code; the 08133000 reference in some Iranian trade documentation refers to the dried-apple category and should be verified against your destination's tariff schedule before contracting). Fresh Urmia apples ship in reefer containers at 0-2°C, with the reefer set-point and the data-logger record documented in the shipment specification. The transit-time and reefer-set-point framework is the same framework our [shipping dates from Iran cold-chain](/blog/shipping-dates-from-iran-cold-chain/) guide covers for date exports, and the principle is identical: refrigerate the cargo, document the temperature history, and insure against temperature-excursion damage.
+Fresh Urmia apples are generally classified under international HS heading **080810**. HS 081330 refers to dried apples and should not be used for fresh fruit. Confirm the destination country's national tariff extension against the actual product and customs rules before contracting. Fresh Urmia apples ship in reefer containers at 0-2°C, with the reefer set-point and the data-logger record documented in the shipment specification. The transit-time and reefer-set-point framework is the same framework our [shipping dates from Iran cold-chain](/blog/shipping-dates-from-iran-cold-chain/) guide covers for date exports, and the principle is identical: refrigerate the cargo, document the temperature history, and insure against temperature-excursion damage.
 
 The exit port for Urmia apples depends on the destination. For Russia and the CIS, the overland route from Urmia through Azerbaijan and across the Caspian is the fastest, with a 10-14 day transit to Moscow. For Gulf destinations, Bandar Abbas is the exit port, with a 5-10 day transit to Jebel Ali and Dammam. For South Asia, Bandar Abbas to Mundra and Nhava Sheva runs 10-14 days. For European destinations, Bandar Abbas via Suez runs 25-35 days, and the longer transit makes the cold-storage firmness specification critical. Our [shipping and logistics from Iran](/shipping-and-logistics/) page covers the exit ports, Incoterms and transit times in full.
 
