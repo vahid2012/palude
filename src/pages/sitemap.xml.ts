@@ -10,7 +10,7 @@ type SitemapUrl = {
 };
 
 export const GET: Endpoint = async () => {
-  const base = SITE.url.replace(/\/+$/, '');
+  const base = SITE.url.endsWith('/') ? SITE.url.slice(0, -1) : SITE.url;
 
   const staticPages: SitemapUrl[] = [
     { loc: '/', priority: '1.0', changefreq: 'weekly' },
@@ -29,14 +29,14 @@ export const GET: Endpoint = async () => {
 
   const contentPages: SitemapUrl[] = [
     ...exportPosts.map((p) => ({
-      loc: \`/export/\${p.slug}/\`,
+      loc: '/export/' + p.slug + '/',
       priority: '0.8',
       changefreq: 'monthly',
       // Only publish lastmod when the content has an explicit update date.
       lastmod: p.data.updatedDate?.toISOString(),
     })),
     ...blogPosts.map((p) => ({
-      loc: \`/blog/\${p.slug}/\`,
+      loc: '/blog/' + p.slug + '/',
       priority: '0.7',
       changefreq: 'monthly',
       // A publication date is not necessarily a modification date.
@@ -45,19 +45,20 @@ export const GET: Endpoint = async () => {
   ];
 
   const urls = [...staticPages, ...contentPages];
+  const newline = String.fromCharCode(10);
 
   const urlEntries = urls.map((u) => {
     const lines = [
       '  <url>',
-      \`    <loc>\${base}\${u.loc}</loc>\`,
+      '    <loc>' + base + u.loc + '</loc>',
     ];
-    if (u.lastmod) lines.push(\`    <lastmod>\${u.lastmod}</lastmod>\`);
+    if (u.lastmod) lines.push('    <lastmod>' + u.lastmod + '</lastmod>');
     lines.push(
-      \`    <changefreq>\${u.changefreq}</changefreq>\`,
-      \`    <priority>\${u.priority}</priority>\`,
+      '    <changefreq>' + u.changefreq + '</changefreq>',
+      '    <priority>' + u.priority + '</priority>',
       '  </url>',
     );
-    return lines.join('\\n');
+    return lines.join(newline);
   });
 
   const xml = [
@@ -65,7 +66,7 @@ export const GET: Endpoint = async () => {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...urlEntries,
     '</urlset>',
-  ].join('\\n');
+  ].join(newline);
 
   return new Response(xml, {
     headers: { 'Content-Type': 'application/xml; charset=utf-8' },
