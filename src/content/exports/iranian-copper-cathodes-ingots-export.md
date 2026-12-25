@@ -17,8 +17,8 @@ minOrder: "Subject to producer format and shipment lot"
 primaryMarket: "Cable, wire, foundry and industrial manufacturers"
 breadcrumbName: "Copper Cathodes & Ingots"
 hsCode: "740311 / 740319"
-hsCodeDescription: "Copper cathodes / other refined copper, unwrought"
-hsCodeNote: "HS 7403.11 identifies refined copper cathodes; 7403.19 covers other refined copper in unwrought forms. A cast ingot, billet, slab, alloy or semi-finished product may fall under a different tariff heading. Confirm the physical form, chemical composition and destination schedule."
+hsCodeDescription: "Refined copper, unwrought — cathodes / other forms including ingots"
+hsCodeNote: "HS 7403.11 covers copper cathodes. HS 7403.19 covers other refined copper in unwrought forms, which can include ingots. Confirm copper purity, whether the product is refined or unrefined, and its physical form before selecting the code."
 ---
 
 Copper procurement is a specification-led decision. Buyers need to distinguish refined copper cathodes from cast copper ingots, billets, wire bars and copper alloys before comparing offers. These forms may differ in chemical composition, downstream suitability, handling requirements and customs classification. This page helps industrial procurement teams structure a clear enquiry for Iranian-origin copper cathodes and refined copper products.
