@@ -23,21 +23,11 @@ export type NavItem = {
 };
 
 export const MAIN_NAV: NavItem[] = [
-  { label: 'Saffron', href: '/export/iranian-saffron-super-negin/' },
-  { label: 'Persian Carpet', href: '/export/persian-rug-9x12-hand-knotted/' },
-  { label: 'Pistachios', href: '/export/bulk-fandoghi-pistachios-wholesale/' },
-  { label: 'Dates & Dried Fruits', href: '/export/mazafati-dates-bulk-import/' },
-  { label: 'Minerals & Industrial', href: '/export/persian-travertine-marble-supplier/' },
-  { label: 'Petrochemicals', href: '/export/iranian-polyethylene-film-grade/' },
-  { label: 'Food Products', href: '/export/golden-almonds-iran-sourcing/' },
-  { label: 'Urmia Apples', href: '/export/urmia-apple-export-wholesale/' },
-  { label: 'Diesel & Jet Fuel', href: '/export/iranian-diesel-fuel-export/' },
+  { label: 'Export Products', href: '/export/' },
+  { label: 'Energy & Fuels', href: '/export/iranian-diesel-fuel-export/' },
   { label: 'Copper Cathodes', href: '/export/iranian-copper-cathodes-ingots-export/' },
   { label: 'Iranian Bread', href: '/export/iranian-bread-export/' },
   { label: 'Iran Market Entry', href: '/iran-market-entry/' },
-  { label: 'Blog', href: '/blog/' },
-  { label: 'About', href: '/about/' },
-  { label: 'Contact', href: '/contact/' },
 ];
 
 export type Category = {
@@ -189,6 +179,15 @@ export const CATEGORIES: Category[] = [
     image: 'https://images.pexels.com/photos/36825977/pexels-photo-36825977.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     alt: 'Petroleum refining and fuel storage infrastructure',
     keywords: ['Diesel fuel export from Iran', 'Jet fuel sourcing', 'Bulk gas oil procurement'],
+  },
+  {
+    slug: 'jet-fuel',
+    label: 'Jet Fuel',
+    href: '/export/jet-fuel-export-iran/',
+    blurb: 'Aviation turbine fuel sourcing information for qualified buyers, with product specification, quality assurance and compliance requirements.',
+    image: 'https://images.pexels.com/photos/358319/pexels-photo-358319.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    alt: 'Commercial aircraft at an airport',
+    keywords: ['Jet fuel export from Iran', 'Aviation turbine fuel', 'Jet A-1 specifications'],
   },
   {
     slug: 'copper',
