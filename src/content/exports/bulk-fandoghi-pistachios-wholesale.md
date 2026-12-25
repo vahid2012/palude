@@ -20,6 +20,9 @@ origin: "Kerman & Rafsanjan, Iran"
 minOrder: "1 metric ton"
 primaryMarket: "Russia & CIS"
 breadcrumbName: "Bulk Fandoghi Pistachios Wholesale"
+hsCode: "080251 / 080252"
+hsCodeDescription: "Pistachios, in shell / shelled"
+hsCodeNote: "The six-digit subheading differs by whether pistachios are in shell (0802.51) or shelled (0802.52). Confirm the product form and destination tariff line."
 ---
 
 The Iranian pistachio is the export product where grade economics, food safety regulation and destination-market politics intersect most sharply. A buyer sourcing **Buying Fandoghi Pistachios in Bulk** is almost always making a price-per-kilogram decision against California-origin pistachios, and the Fandoghi variety is the Iranian answer to that comparison: a small, round, high-yield nut that delivers the lowest cost per kilogram of any Iranian pistachio grade while retaining the flavour and colour profile that built Iran's pistachio reputation. This page is the sourcing framework Palude applies to every bulk pistachio order, from a single pallet of Fandoghi for a Russian distributor to a full-container load for an industrial user.
