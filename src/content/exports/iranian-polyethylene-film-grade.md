@@ -18,6 +18,9 @@ origin: "Assaluyeh & Bandar Imam, Iran"
 minOrder: "1 container"
 primaryMarket: "South Asia & Africa"
 breadcrumbName: "Iranian Polyethylene Film Grade"
+hsCode: "390110 / 390120"
+hsCodeDescription: "Polyethylene in primary forms"
+hsCodeNote: "The six-digit subheading depends on density: 3901.10 generally covers polyethylene with specific gravity below 0.94; 3901.20 covers 0.94 or more. Finished film is classified elsewhere."
 ---
 
 Iran's petrochemical sector is the country's most globally competitive industrial export after oil and gas itself. Built on the South Pars gas field at Assaluyeh and the Bandar Imam complex on the Gulf, Iranian petrochemical production covers the full light- to heavy-olefins chain, the methanol-methanol-derivatives chain, and the ammonia-urea fertilizer chain. For an international B2B buyer, the three petrochemical products most often sourced from Iran are polyethylene (film and injection grades), methanol, and urea fertilizer — and this page is the sourcing framework Palude applies to each. Whether you are an **Iranian Polyethylene Film Grade Supplier** buyer running a film line in South Asia, a **Methanol Bulk Supply Iran Origin** buyer feeding a formaldehyde or biodiesel plant, or a **Urea Fertilizer Export Iran Wholesale** buyer supplying a national agricultural programme, the workflow below is how the engagement is structured.
