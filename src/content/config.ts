@@ -20,6 +20,9 @@ const exports = defineCollection({
     minOrder: z.string(),
     primaryMarket: z.string(),
     breadcrumbName: z.string(),
+    hsCode: z.string().optional(),
+    hsCodeDescription: z.string().optional(),
+    hsCodeNote: z.string().optional(),
   }),
 });
 
