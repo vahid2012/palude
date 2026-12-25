@@ -18,9 +18,9 @@ origin: "Azerbaijan & Isfahan, Iran"
 minOrder: "1 container"
 primaryMarket: "Global Construction"
 breadcrumbName: "Persian Travertine Marble Supplier"
-hsCode: "680291 / 271320"
-hsCodeDescription: "Worked marble/travertine / petroleum bitumen"
-hsCodeNote: "This page covers different goods: worked marble/travertine may fall under 6802.91; petroleum bitumen under 2713.20. Confirm whether the shipment is stone, bitumen or both."
+hsCode: "251511 / 251512 / 680221 / 271320"
+hsCodeDescription: "Marble and travertine (form-dependent) / petroleum bitumen"
+hsCodeNote: "This page covers separate products and stages of processing. Marble or travertine: 2515.11 when crude or roughly trimmed; 2515.12 when merely cut into blocks or slabs of rectangular (including square) shape; 6802.21 for worked marble/travertine simply cut or sawn with a flat or even surface. Petroleum bitumen: 2713.20. More extensively worked stone or bituminous mixtures may fall under other headings."
 ---
 
 Iran sits on one of the world's largest natural stone reserves and produces travertine, marble, granite and onyx from quarries spread across the country — most prominently in West Azerbaijan (travertine), Isfahan (marble), and Fars (marble and travertine). The same geology that made Iran a stone exporter also made it a hydrocarbon producer, which is why this page covers both stone and bitumen: they are the two industrial-mineral export categories that international construction buyers most often source together, and they share logistics, packaging and documentation conventions. Whether you are sourcing **Direct Iranian Sourcing Export Travertine Marble** for a façade project, a **Persian Marble Slabs Supplier** for a tile line, or **Iranian Bitumen 60/70 Bulk Export** for an asphalt programme, the framework below is how Palude structures the engagement.
