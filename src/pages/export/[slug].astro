@@ -27,7 +27,7 @@ const articleSchema = {
   description: post.data.description,
   image: post.data.heroImage,
   datePublished: post.data.publishDate.toISOString(),
-  dateModified: (post.data.updatedDate ?? post.data.publishDate).toISOString(),
+  ...(post.data.updatedDate ? { dateModified: post.data.updatedDate.toISOString() } : {}),
   author: { '@type': 'Organization', name: 'Palude' },
   publisher: {
     '@type': 'Organization',
@@ -37,22 +37,6 @@ const articleSchema = {
   mainEntityOfPage: `https://palude.ir/export/${post.slug}/`,
   articleSection: post.data.category,
   keywords: post.data.keywords.join(', '),
-};
-
-const productSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: post.data.h1,
-  description: post.data.description,
-  category: post.data.category,
-  brand: { '@type': 'Brand', name: 'Palude' },
-  image: post.data.heroImage,
-  offers: {
-    '@type': 'AggregateOffer',
-    priceCurrency: 'USD',
-    availability: 'https://schema.org/InStock',
-    seller: { '@type': 'Organization', name: 'Palude' },
-  },
 };
 
 const ogType: 'article' = 'article';
@@ -65,8 +49,8 @@ const ogType: 'article' = 'article';
   ogImage={post.data.heroImage}
   ogType={ogType}
   publishedTime={post.data.publishDate.toISOString()}
-  modifiedTime={(post.data.updatedDate ?? post.data.publishDate).toISOString()}
-  jsonLd={[articleSchema, productSchema]}
+  modifiedTime={post.data.updatedDate?.toISOString()}
+  jsonLd={articleSchema}
 >
   <Breadcrumbs
     items={[
