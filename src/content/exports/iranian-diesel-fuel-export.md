@@ -17,8 +17,8 @@ minOrder: "By verified allocation and shipment programme"
 primaryMarket: "Qualified international B2B buyers"
 breadcrumbName: "Diesel Fuel Export"
 hsCode: "271019"
-hsCodeDescription: "Diesel and gas oils — indicative HS heading"
-hsCodeNote: "HS 2710.19 is a broad six-digit heading for certain petroleum oils other than crude. National tariff lines can distinguish automotive diesel, other gas oils, sulfur content and other technical characteristics. Final classification must be confirmed from the product specification and destination tariff schedule."
+hsCodeDescription: "Diesel and gas oils — petroleum oils, not crude"
+hsCodeNote: "HS 2710.19 is the international six-digit subheading generally used for other petroleum oils and oils obtained from bituminous minerals, not crude, including many gas-oil/diesel products. The precise national tariff line depends on composition, sulfur level, biodiesel content and destination tariff rules; biodiesel-containing blends may classify differently."
 ---
 
 International buyers sourcing diesel fuel need more than a headline price. A workable supply programme begins with a precise product definition, a verifiable specification, confirmation of lawful export availability, independent inspection arrangements and a destination-specific import review. Palude's diesel fuel export page is designed for importers, distributors, industrial procurement teams and licensed fuel traders evaluating Iranian-origin gas oil opportunities.
