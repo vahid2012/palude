@@ -1,0 +1,84 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, IMAGES } from '../data/site.ts';
+
+const title = 'Iran Market Entry & Business Representation | Palude';
+const description = 'Explore Iran market entry, local business representation, product development and B2B market development services. Palude helps international companies assess opportunities and coordinate local commercial activities in Iran.';
+const canonical = '/iran-market-entry/';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Iran Market Entry, Business Representation & Market Development',
+  serviceType: ['Market entry research', 'Business representation', 'B2B market development', 'Product localisation coordination'],
+  provider: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  areaServed: { '@type': 'Country', name: 'Iran' },
+  description,
+  url: SITE.url + canonical,
+};
+---
+<Layout title={title} description={description} canonical={canonical} ogImage={IMAGES.handshake} jsonLd={schema}>
+  <Breadcrumbs items={[{ label: 'Business Services', href: canonical }, { label: 'Iran Market Entry', href: canonical }]} />
+  <section class="relative isolate overflow-hidden bg-[#101E2D] text-white">
+    <div class="absolute inset-0 -z-10"><img src={IMAGES.handshake} alt="Business partners discussing international market development" class="h-full w-full object-cover opacity-25" width="1200" height="700" loading="eager" /><div class="absolute inset-0 bg-gradient-to-r from-[#101E2D] via-[#101E2D]/90 to-[#101E2D]/55"></div></div>
+    <div class="container-wide py-20 sm:py-28">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#D5B477]">Local insight · Commercial coordination · B2B growth</p>
+      <h1 class="mt-5 max-w-4xl font-display text-4xl font-extrabold leading-tight text-balance sm:text-5xl lg:text-6xl">Enter the Iranian Market with a Clear Local Business Plan</h1>
+      <p class="mt-7 max-w-3xl text-lg leading-8 text-white/80">For international companies considering Iran, the first challenge is not simply finding a representative. It is understanding the market, validating demand, identifying the right counterparties and defining a lawful, practical route from initial research to commercial activity.</p>
+      <div class="mt-9 flex flex-wrap gap-3"><a href="/contact/" class="rounded-lg bg-[#C69B58] px-7 py-4 text-sm font-bold text-[#101E2D]">Discuss Your Iran Market Plan</a><a href="#our-approach" class="rounded-lg border border-white/35 px-7 py-4 text-sm font-semibold text-white">Explore Our Approach</a></div>
+    </div>
+  </section>
+
+  <section class="container-wide grid gap-12 py-16 lg:grid-cols-[1fr_0.75fr] lg:py-24">
+    <div class="prose-palude max-w-none">
+      <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#A47A40]">Who this service is for</p>
+      <h2>Build a market presence based on evidence, not assumptions</h2>
+      <p>Palude's Iran market-entry and business-development service is intended for manufacturers, exporters, brand owners, distributors and service companies that want to evaluate commercial opportunities in Iran. Depending on the project scope and legal feasibility, support may include market research, channel mapping, local partner identification, commercial introductions, product adaptation coordination and ongoing business-development support.</p>
+      <p>We distinguish clearly between market research, commercial representation and regulated activities. A local introduction does not automatically create an agency, distribution or legal representative relationship. The role, authority, territory, exclusivity, compensation and reporting obligations must be agreed in a written mandate before any representation begins.</p>
+      <h2 id="our-approach">A structured market-entry process</h2>
+      <h3>1. Market and product assessment</h3>
+      <p>We begin with the product portfolio, target customer, intended use, price positioning, technical requirements and the business objective. The initial review identifies the questions that must be answered: market demand, competing products, customer segments, route to market, service requirements and regulatory constraints.</p>
+      <h3>2. Market mapping and channel research</h3>
+      <p>Subject to the agreed scope, research can map relevant sectors, buyer profiles, distribution channels, industry events, procurement patterns and potential commercial partners. Findings should separate verified facts, public-source information, market estimates and assumptions so that management can make informed decisions.</p>
+      <h3>3. Local partner and customer development</h3>
+      <p>Where legally permissible, Palude can coordinate preliminary outreach, introductions and meeting arrangements with relevant companies. Any proposed distributor, agent, reseller or strategic partner should undergo independent due diligence, including ownership, reputation, authority, financial capacity and applicable restricted-party screening.</p>
+      <h3>4. Product localisation and launch planning</h3>
+      <p>Product development for a new market may involve packaging and language adaptation, technical documentation, after-sales requirements, local service arrangements and a feedback loop with prospective customers. Product claims, labels, certifications and regulatory approvals must be validated for the relevant category before launch.</p>
+      <h3>5. Ongoing representation and reporting</h3>
+      <p>If both parties agree to a formal mandate, the scope can define lead qualification, meeting reports, pipeline updates, distributor support, product feedback and agreed performance indicators. We recommend measurable deliverables and a defined review period rather than vague promises of market access or guaranteed sales.</p>
+      <h2>Potential engagement models</h2>
+      <ul>
+        <li><strong>Market-entry assessment:</strong> a time-bound research assignment with a written findings report and opportunity map.</li>
+        <li><strong>Business introduction:</strong> a limited, non-exclusive mandate to identify and introduce relevant commercial contacts.</li>
+        <li><strong>Local commercial representation:</strong> a written appointment defining authority, territory, duration, compensation and compliance obligations.</li>
+        <li><strong>Product and channel development:</strong> coordination of customer feedback, packaging adaptation, channel research and launch preparation.</li>
+        <li><strong>Distributor search:</strong> identification and preliminary assessment of potential distribution partners, with final due diligence performed by the client.</li>
+      </ul>
+      <h2>Compliance and legal feasibility come first</h2>
+      <p>Business involving Iran may be subject to sanctions, export controls, import restrictions, licensing rules, banking limitations and sector-specific requirements. These rules can differ by the parties' countries, ownership structures, products, end users, financial institutions and transport providers. Each project must be reviewed by qualified legal and compliance advisers before introductions, payments, product transfers or representation activities proceed. Palude does not arrange concealed transactions, evade restrictions, bypass screening or promise that a product or counterparty is legally eligible.</p>
+      <p>Our role is commercial research and coordination within a clearly defined and lawful scope. We do not replace legal counsel, customs brokers, tax advisers, licensing authorities or regulated financial institutions.</p>
+      <h2>What we need to understand your project</h2>
+      <p>To scope an initial discussion, tell us your company and country, product or service category, target customer, current stage of Iran market research, preferred engagement model, expected timeline and the specific outcome you want to evaluate. Please do not send confidential technical data, personal identification documents or banking credentials through the public enquiry form.</p>
+      <h2>Start a conversation about Iran market development</h2>
+      <p>Whether you are evaluating a representative, seeking a distribution partner or planning product development for Iran, the first step is a written brief and a feasibility discussion. Contact Palude to define a practical scope, deliverables and compliance review path.</p>
+    </div>
+    <aside class="h-fit rounded-2xl border border-border bg-secondary/50 p-6 sm:p-8">
+      <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#A47A40]">Project brief</p>
+      <h2 class="mt-3 font-display text-2xl font-bold text-foreground">Tell us what you want to achieve in Iran</h2>
+      <p class="mt-4 text-sm leading-7 text-foreground/75">A useful first enquiry includes your product, company country, target customer, intended role for a local partner and the commercial objective.</p>
+      <ul class="mt-5 space-y-3 text-sm text-foreground/80">
+        <li>✓ Market-entry research</li><li>✓ Distributor and partner mapping</li><li>✓ Local representation scoping</li><li>✓ Product and channel development</li><li>✓ B2B introductions, subject to compliance</li>
+      </ul>
+      <a href="/contact/" class="mt-7 inline-flex w-full justify-center rounded-lg bg-[#101E2D] px-6 py-4 text-sm font-bold text-white">Contact Palude</a>
+      <p class="mt-4 text-xs leading-6 text-muted-foreground">Any engagement is subject to legal eligibility, due diligence and a written scope of work.</p>
+    </aside>
+  </section>
+
+  <section class="bg-[#F4F2ED] py-16">
+    <div class="container-wide grid gap-6 md:grid-cols-3">
+      <a href="/export/" class="rounded-xl border border-border bg-white p-6"><h2 class="font-display text-lg font-bold text-[#172536]">Explore Iranian Export Products</h2><p class="mt-2 text-sm leading-6 text-[#526070]">Review product categories and sourcing information.</p></a>
+      <a href="/shipping-and-logistics/" class="rounded-xl border border-border bg-white p-6"><h2 class="font-display text-lg font-bold text-[#172536]">Shipping & Logistics</h2><p class="mt-2 text-sm leading-6 text-[#526070]">Understand shipment planning and export coordination.</p></a>
+      <a href="/certifications/" class="rounded-xl border border-border bg-white p-6"><h2 class="font-display text-lg font-bold text-[#172536]">Certifications & Compliance</h2><p class="mt-2 text-sm leading-6 text-[#526070]">Review documentation and compliance considerations.</p></a>
+    </div>
+  </section>
+</Layout>
