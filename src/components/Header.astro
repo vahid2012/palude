@@ -71,17 +71,6 @@ const whatsappUrl = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('H
       </div>
 
       <a href="/export/" class="block rounded-lg px-4 py-3 text-sm font-bold text-[#A47A40]">All Export Products</a>
-      <div class="rounded-lg border border-[#E7E5DF] p-2">
-        <p class="px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-[#8B8F91]">Product categories</p>
-        {CATEGORIES.map((category) => (
-          <a href={category.href} class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#344354] hover:bg-[#F4F2ED]">
-            {category.label}
-          </a>
-        ))}
-        <a href="/export/urmia-apple-wholesale-supplier-b2b/" class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#344354] hover:bg-[#F4F2ED]">Urmia Apple Wholesale Supplier</a>
-        <a href="/export/urmia-red-delicious-golden-apple-bulk/" class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#344354] hover:bg-[#F4F2ED]">Red Delicious & Golden Apples</a>
-      </div>
-
       {navigation.map((item) => (
         <a
           href={item.href}
@@ -186,6 +175,18 @@ const whatsappUrl = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('H
     inert
   >
     <div class="container-wide space-y-1 py-4">
+
+      <div class="mb-3 rounded-xl border border-[#E7E5DF] bg-[#FAF9F6] p-3">
+        <p class="px-3 py-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#8B8F91]">All Products & Categories</p>
+        <a href="/export/" class="block rounded-lg px-3 py-2.5 text-sm font-extrabold text-[#A47A40] hover:bg-white">View All Export Products →</a>
+        {CATEGORIES.map((category) => (
+          <a href={category.href} class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#344354] hover:bg-white">
+            {category.label}
+          </a>
+        ))}
+        <a href="/export/urmia-apple-wholesale-supplier-b2b/" class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#344354] hover:bg-white">Urmia Apple Wholesale Supplier</a>
+        <a href="/export/urmia-red-delicious-golden-apple-bulk/" class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#344354] hover:bg-white">Red Delicious & Golden Apples</a>
+      </div>
 
       {navigation.map((item) => (
         <a
