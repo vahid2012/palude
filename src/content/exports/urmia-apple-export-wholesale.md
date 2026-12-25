@@ -21,7 +21,7 @@ primaryMarket: "Russia, Gulf, South Asia, Central Asia"
 breadcrumbName: "Urmia Apple Export Wholesale"
 hsCode: "080810"
 hsCodeDescription: "Fresh apples"
-hsCodeNote: "HS 0808.10 applies to fresh apples. Dried, cooked, preserved or otherwise processed apples are classified differently. Confirm the destination country tariff extension."
+hsCodeNote: "HS 0808.10 applies to fresh apples. Dried apples are classified under heading 0813, not 0808.10. Confirm the importing country's national tariff extension."
 ---
 
 Urmia, in Iran's West Azerbaijan province, is the country's single most productive apple-growing region. The Urmia plain and the surrounding mountain slopes hold over 21,000 hectares of apple orchards and produce more than 450,000 tonnes of apples each year — a volume that places Urmia at the centre of the Iranian apple trade and makes it one of the largest apple-producing districts in the Middle East. For an international B2B buyer, **Urmia apple export wholesale** is not a niche category; it is the mainstream Iranian apple supply channel, and understanding how it works is the difference between receiving a container of firm, export-grade mountain apples and a container of soft, under-coloured fruit that fails destination inspection.
