@@ -5,7 +5,7 @@ export const SITE = {
   url: 'https://palude.ir',
   tagline: 'Iranian Export & Wholesale Sourcing for International B2B Buyers',
   description:
-    'Palude connects international B2B buyers with Iranian product sourcing opportunities, including saffron, Persian carpets, pistachios, dates, dried fruits, minerals, petrochemicals and agricultural products. Contact us for product information, sourcing inquiries and export quotations.',
+    'Palude connects international B2B buyers with Iranian product sourcing opportunities across agriculture, food, Persian carpets, natural stone, petrochemicals, refined fuels, copper and bakery products. Services include export enquiry coordination and Iran market-entry research, subject to product availability and legal eligibility.',
   email: 'info@palude.ir',
   phoneDisplay: '09143403431',
   phoneE164: '+989143403431',
