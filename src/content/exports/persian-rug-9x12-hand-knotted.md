@@ -21,9 +21,9 @@ origin: "Tabriz & Heriz, Iran"
 minOrder: "1 piece"
 primaryMarket: "Collectors & Galleries"
 breadcrumbName: "Persian Rug 9x12 Hand-Knotted"
-hsCode: "570110"
-hsCodeDescription: "Hand-knotted carpets of wool or fine animal hair"
-hsCodeNote: "This heading is relevant to hand-knotted wool/fine-animal-hair carpets. Silk, cotton, synthetic-fibre, antique or mixed-material rugs may require a different classification."
+hsCode: "570110 / 570190"
+hsCodeDescription: "Knotted carpets — wool or fine animal hair / other textile materials"
+hsCodeNote: "HS 5701.10 applies to knotted carpets of wool or fine animal hair; HS 5701.90 applies to knotted carpets of other textile materials, including silk. Confirm the applicable code from the carpet's actual fibre composition and construction; woven kilims and machine-made rugs fall under other headings."
 ---
 
 The Persian carpet is the export category where authenticity is everything and where a buyer's reputation depends on getting provenance, knot density and age verification right. Unlike saffron or pistachios, where lab chemistry settles most disputes, a rug's value is established by a combination of structural inspection, weave analysis, dye identification and documentary provenance — and the penalty for getting it wrong is not a shipment rejection but a reputational one. This page is the sourcing framework Palude applies to every **9x12 Persian Rug Hand-Knotted** order, from contemporary Tabriz workshop production to **Antique Pre-1900 Heriz Rug** pieces for gallery clients.
