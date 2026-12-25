@@ -16,9 +16,9 @@ origin: "Iran (producer and product availability subject to confirmation)"
 minOrder: "By bakery format, shelf life and shipping method"
 primaryMarket: "Food importers, distributors and retail buyers"
 breadcrumbName: "Iranian Bread Export"
-hsCode: "190590"
-hsCodeDescription: "Other bread and bakers' wares — indicative HS heading"
-hsCodeNote: "HS 1905.90 is a broad heading for other bread, pastry, cakes, biscuits and bakers' wares. Crispbread, sweet biscuits, waffles, filled products and other preparations may have separate subheadings. Final classification depends on recipe, processing, moisture, filling and destination tariff."
+hsCode: "190510 / 190520 / 190540 / 190590"
+hsCodeDescription: "Bread and bakers' wares — classification depends on product type"
+hsCodeNote: "HS 1905.10 covers crispbread; 1905.20 gingerbread and similar products; 1905.40 rusks, toasted bread and similar toasted products; 1905.90 other bread and bakers' wares. Ordinary Iranian flatbread is not automatically one universal code: recipe, moisture, baking/toasting, shelf-stability and presentation determine the appropriate subheading."
 ---
 
 Iranian bakery products offer a range of formats for international food distributors, ethnic grocery wholesalers, hospitality suppliers and private-label retailers. A successful bread export programme depends on selecting the right product for the destination market: traditional flatbread, packaged shelf-stable bread, frozen bakery products or a customised industrial recipe each has a different production, packaging and logistics profile.
