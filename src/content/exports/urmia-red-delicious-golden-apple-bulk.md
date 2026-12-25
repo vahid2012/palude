@@ -21,7 +21,7 @@ primaryMarket: "Russia, Gulf, South Asia, Central Asia"
 breadcrumbName: "Urmia Red Delicious & Golden Delicious Bulk"
 hsCode: "080810"
 hsCodeDescription: "Fresh apples"
-hsCodeNote: "HS 0808.10 applies to fresh apples. Dried, cooked, preserved or otherwise processed apples are classified differently. Confirm the destination country tariff extension."
+hsCodeNote: "HS 0808.10 applies to fresh apples. Dried apples are classified under heading 0813, not 0808.10. Confirm the importing country's national tariff extension."
 ---
 
 When an international importer specifies **Urmia Red Delicious apple bulk** supply, they are specifying a particular apple from a particular origin. Urmia, in Iran's West Azerbaijan province, produces over 450,000 tonnes of apples annually from 21,000 hectares of mountain and plain orchards, and the dominant varieties — accounting for more than 90% of that volume — are Red Delicious and Golden Delicious. This page is the variety-level sourcing guide for buyers who have decided on Urmia as the origin and need the procurement detail to contract either variety at container scale. It covers the varietal characteristics that matter at the destination, the bulk-supply mechanics, the grading and sizing framework, the cold-storage supply window, and the packaging and documentation that accompany a container shipment.
