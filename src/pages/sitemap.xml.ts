@@ -29,14 +29,14 @@ export const GET: Endpoint = async () => {
 
   const contentPages: SitemapUrl[] = [
     ...exportPosts.map((p) => ({
-      loc: `/export/${p.slug}/`,
+      loc: \`/export/\${p.slug}/\`,
       priority: '0.8',
       changefreq: 'monthly',
       // Only publish lastmod when the content has an explicit update date.
       lastmod: p.data.updatedDate?.toISOString(),
     })),
     ...blogPosts.map((p) => ({
-      loc: `/blog/${p.slug}/`,
+      loc: \`/blog/\${p.slug}/\`,
       priority: '0.7',
       changefreq: 'monthly',
       // A publication date is not necessarily a modification date.
@@ -46,17 +46,26 @@ export const GET: Endpoint = async () => {
 
   const urls = [...staticPages, ...contentPages];
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls
-  .map((u) => {
-    const lastmod = u.lastmod
-      ? `    <lastmod>${u.lastmod}</lastmod>\\n`
-      : '';
-    return `  <url>\\n    <loc>${base}${u.loc}</loc>\\n${lastmod}    <changefreq>${u.changefreq}</changefreq>\\n    <priority>${u.priority}</priority>\\n  </url>`;
-  })
-  .join('\\n')}
-</urlset>`;
+  const urlEntries = urls.map((u) => {
+    const lines = [
+      '  <url>',
+      \`    <loc>\${base}\${u.loc}</loc>\`,
+    ];
+    if (u.lastmod) lines.push(\`    <lastmod>\${u.lastmod}</lastmod>\`);
+    lines.push(
+      \`    <changefreq>\${u.changefreq}</changefreq>\`,
+      \`    <priority>\${u.priority}</priority>\`,
+      '  </url>',
+    );
+    return lines.join('\\n');
+  });
+
+  const xml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...urlEntries,
+    '</urlset>',
+  ].join('\\n');
 
   return new Response(xml, {
     headers: { 'Content-Type': 'application/xml; charset=utf-8' },
