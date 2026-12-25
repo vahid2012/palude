@@ -20,6 +20,9 @@ origin: "Khorasan, Iran"
 minOrder: "1 kg"
 primaryMarket: "Europe & Gulf"
 breadcrumbName: "Iranian Saffron Super Negin"
+hsCode: "091020"
+hsCodeDescription: "Saffron"
+hsCodeNote: "HS 0910.20 covers saffron. Confirm the national tariff extension and product presentation with the importing country."
 ---
 
 Iran produces more than 90% of the world's saffron, and the overwhelming majority of that volume originates in the Khorasan provinces in the country's northeast. For an international B2B buyer, the question is never *whether* to source Iranian saffron — it is *how to source a verifiable, lab-graded, export-ready grade at a defensible price*. This page is the sourcing guide we wish every European importer, Gulf distributor and private-label spice brand had before they signed their first proforma invoice. It covers the Super Negin, Sargol and Negin grades, the ISO 3632 lab framework that separates real Grade A++ from marketing claims, the packaging and documentation you should expect, and the logistics routes that protect aroma from origin to your warehouse.
