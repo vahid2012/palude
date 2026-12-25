@@ -17,8 +17,8 @@ minOrder: "Subject to approved allocation and aviation logistics"
 primaryMarket: "Licensed aviation fuel buyers and distributors"
 breadcrumbName: "Jet Fuel Export"
 hsCode: "271019"
-hsCodeDescription: "Aviation turbine fuel — indicative HS heading"
-hsCodeNote: "HS 2710.19 is a broad six-digit heading that includes certain petroleum oils other than crude. National tariff schedules may separately identify aviation turbine fuel and may distinguish flash point or product type. Confirm the exact grade, test data and destination tariff line; do not rely on a generic six-digit code for customs entry."
+hsCodeDescription: "Aviation turbine fuel / kerosene-type jet fuel — indicative"
+hsCodeNote: "Kerosene-type aviation turbine fuel is generally classified within HS 2710.19 at the international six-digit level. The exact national tariff line depends on the fuel's technical specification and importing-country tariff schedule. Do not use this code for a different fuel blend without checking its composition."
 ---
 
 Aviation turbine fuel is a tightly specified product. A buyer evaluating Jet A-1 or another aviation turbine fuel needs confidence in the specification, batch integrity, quality-control chain, custody transfer and lawful movement of the cargo. A fuel offer without a traceable certificate, defined inspection procedure and verified delivery chain is not a bankable supply proposal.
