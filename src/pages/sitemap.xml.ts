@@ -22,6 +22,7 @@ export const GET: Endpoint = async () => {
     { loc: '/request-a-quote/', priority: '0.9', changefreq: 'monthly' },
     { loc: '/faq/', priority: '0.7', changefreq: 'monthly' },
     { loc: '/contact/', priority: '0.8', changefreq: 'monthly' },
+    { loc: '/iran-market-entry/', priority: '0.8', changefreq: 'monthly' },
   ];
 
   const exportPosts = await getCollection('exports');
