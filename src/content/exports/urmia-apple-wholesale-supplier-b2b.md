@@ -21,7 +21,7 @@ primaryMarket: "Russia, Gulf, South Asia, Central Asia"
 breadcrumbName: "Urmia Apple Wholesale Supplier B2B"
 hsCode: "080810"
 hsCodeDescription: "Fresh apples"
-hsCodeNote: "HS 0808.10 applies to fresh apples. Dried, cooked, preserved or otherwise processed apples are classified differently. Confirm the destination country tariff extension."
+hsCodeNote: "HS 0808.10 applies to fresh apples. Dried apples are classified under heading 0813, not 0808.10. Confirm the importing country's national tariff extension."
 ---
 
 An **Urmia apple wholesale supplier** is not just a grower with a packing shed — it is a supplier with cold-storage capacity, export packaging capability, grading and sizing discipline, and the documentation workflow that turns orchard fruit into a container that clears destination customs. This page is the operational guide to how Palude functions as a Urmia apple wholesale supplier for international B2B importers. It covers the cold-storage infrastructure that enables year-round supply, the export packaging formats and the container-load stowage rules, the cold-chain reefer logistics, and the documentation and payment workflow that govern an **Iranian apple B2B import** engagement.
