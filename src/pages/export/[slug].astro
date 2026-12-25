@@ -27,7 +27,7 @@ const articleSchema = {
   description: post.data.description,
   image: post.data.heroImage,
   datePublished: post.data.publishDate.toISOString(),
-  dateModified: (post.data.updatedDate ?? post.data.publishDate).toISOString(),
+  ...(post.data.updatedDate ? { dateModified: post.data.updatedDate.toISOString() } : {}),
   author: { '@type': 'Organization', name: 'Palude' },
   publisher: {
     '@type': 'Organization',
@@ -37,22 +37,6 @@ const articleSchema = {
   mainEntityOfPage: `https://palude.ir/export/${post.slug}/`,
   articleSection: post.data.category,
   keywords: post.data.keywords.join(', '),
-};
-
-const productSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: post.data.h1,
-  description: post.data.description,
-  category: post.data.category,
-  brand: { '@type': 'Brand', name: 'Palude' },
-  image: post.data.heroImage,
-  offers: {
-    '@type': 'AggregateOffer',
-    priceCurrency: 'USD',
-    availability: 'https://schema.org/InStock',
-    seller: { '@type': 'Organization', name: 'Palude' },
-  },
 };
 
 const ogType: 'article' = 'article';
@@ -65,8 +49,8 @@ const ogType: 'article' = 'article';
   ogImage={post.data.heroImage}
   ogType={ogType}
   publishedTime={post.data.publishDate.toISOString()}
-  modifiedTime={(post.data.updatedDate ?? post.data.publishDate).toISOString()}
-  jsonLd={[articleSchema, productSchema]}
+  modifiedTime={post.data.updatedDate?.toISOString()}
+  jsonLd={articleSchema}
 >
   <Breadcrumbs
     items={[
@@ -116,6 +100,26 @@ const ogType: 'article' = 'article';
         <dd class="mt-1 font-semibold text-foreground">{post.data.primaryMarket}</dd>
       </div>
     </dl>
+
+    <!-- International trade classification -->
+    {post.data.hsCode && (
+      <section class="mx-auto mt-8 max-w-3xl overflow-hidden rounded-2xl border border-[#D9C8A7] bg-[#FBF8F1] shadow-sm" aria-labelledby="hs-code-title">
+        <div class="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#96713D]">International trade information</p>
+            <h2 id="hs-code-title" class="mt-1 font-display text-lg font-bold text-[#172536]">Indicative HS Code</h2>
+            <p class="mt-1 text-sm text-[#455363]">{post.data.hsCodeDescription}</p>
+          </div>
+          <div class="rounded-xl border border-[#E7D9BF] bg-white px-5 py-3 text-center">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-[#8B7355]">HS (6-digit level)</p>
+            <p class="mt-1 font-mono text-2xl font-bold tracking-wider text-[#172536]">{post.data.hsCode}</p>
+          </div>
+        </div>
+        <p class="border-t border-[#E7D9BF] px-5 py-3 text-xs leading-6 text-[#5F6872] sm:px-6">
+          {post.data.hsCodeNote || 'This is an indicative international heading, not a customs ruling. The final tariff line depends on the exact product composition, form, processing, technical specifications and the importing country schedule. Confirm classification with the destination customs authority or a licensed customs broker before shipment.'}
+        </p>
+      </section>
+    )}
 
     <!-- Body -->
     <div class="container-prose prose-palude mt-12">

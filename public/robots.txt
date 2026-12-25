@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://palude.ir/sitemap-index.xml
+Sitemap: https://palude.ir/sitemap.xml

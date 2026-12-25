@@ -5,7 +5,7 @@ export const SITE = {
   url: 'https://palude.ir',
   tagline: 'Iranian Export & Wholesale Sourcing for International B2B Buyers',
   description:
-    'Palude connects international B2B buyers with Iranian product sourcing opportunities, including saffron, Persian carpets, pistachios, dates, dried fruits, minerals, petrochemicals and agricultural products. Contact us for product information, sourcing inquiries and export quotations.',
+    'Palude connects international B2B buyers with Iranian product sourcing opportunities across agriculture, food, Persian carpets, natural stone, petrochemicals, refined fuels, copper and bakery products. Services include export enquiry coordination and Iran market-entry research, subject to product availability and legal eligibility.',
   email: 'info@palude.ir',
   phoneDisplay: '09143403431',
   phoneE164: '+989143403431',
@@ -23,17 +23,11 @@ export type NavItem = {
 };
 
 export const MAIN_NAV: NavItem[] = [
-  { label: 'Saffron', href: '/export/iranian-saffron-super-negin/' },
-  { label: 'Persian Carpet', href: '/export/persian-rug-9x12-hand-knotted/' },
-  { label: 'Pistachios', href: '/export/bulk-fandoghi-pistachios-wholesale/' },
-  { label: 'Dates & Dried Fruits', href: '/export/mazafati-dates-bulk-import/' },
-  { label: 'Minerals & Industrial', href: '/export/persian-travertine-marble-supplier/' },
-  { label: 'Petrochemicals', href: '/export/iranian-polyethylene-film-grade/' },
-  { label: 'Food Products', href: '/export/golden-almonds-iran-sourcing/' },
-  { label: 'Urmia Apples', href: '/export/urmia-apple-export-wholesale/' },
-  { label: 'Blog', href: '/blog/' },
-  { label: 'About', href: '/about/' },
-  { label: 'Contact', href: '/contact/' },
+  { label: 'Export Products', href: '/export/' },
+  { label: 'Energy & Fuels', href: '/export/iranian-diesel-fuel-export/' },
+  { label: 'Copper Cathodes', href: '/export/iranian-copper-cathodes-ingots-export/' },
+  { label: 'Iranian Bread', href: '/export/iranian-bread-export/' },
+  { label: 'Iran Market Entry', href: '/iran-market-entry/' },
 ];
 
 export type Category = {
@@ -177,7 +171,43 @@ export const CATEGORIES: Category[] = [
       'Urmia apple exporter B2B',
     ],
   },
-];
+  {
+    slug: 'diesel-fuel',
+    label: 'Diesel & Jet Fuel',
+    href: '/export/iranian-diesel-fuel-export/',
+    blurb: 'Technical sourcing information for diesel, gas oil and aviation turbine fuel enquiries, subject to legal eligibility and product verification.',
+    image: 'https://images.pexels.com/photos/36825977/pexels-photo-36825977.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    alt: 'Petroleum refining and fuel storage infrastructure',
+    keywords: ['Diesel fuel export from Iran', 'Jet fuel sourcing', 'Bulk gas oil procurement'],
+  },
+  {
+    slug: 'jet-fuel',
+    label: 'Jet Fuel',
+    href: '/export/jet-fuel-export-iran/',
+    blurb: 'Aviation turbine fuel sourcing information for qualified buyers, with product specification, quality assurance and compliance requirements.',
+    image: 'https://images.pexels.com/photos/358319/pexels-photo-358319.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    alt: 'Commercial aircraft at an airport',
+    keywords: ['Jet fuel export from Iran', 'Aviation turbine fuel', 'Jet A-1 specifications'],
+  },
+  {
+    slug: 'copper',
+    label: 'Copper Cathodes & Ingots',
+    href: '/export/iranian-copper-cathodes-ingots-export/',
+    blurb: 'Refined copper cathode and ingot sourcing information for industrial manufacturers and qualified metal buyers.',
+    image: 'https://images.pexels.com/photos/19227962/pexels-photo-19227962.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    alt: 'Industrial metal and refined copper sourcing',
+    keywords: ['Copper cathode export', 'Refined copper ingots', 'Copper cathode HS code 740311'],
+  },
+  {
+    slug: 'bread',
+    label: 'Iranian Bread',
+    href: '/export/iranian-bread-export/',
+    blurb: 'Bakery product sourcing for importers, food distributors and private-label programmes.',
+    image: 'https://images.pexels.com/photos/37028502/pexels-photo-37028502.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    alt: 'Food products for international wholesale markets',
+    keywords: ['Iranian bread export', 'Persian bread wholesale', 'Industrial bakery supply'],
+  },
+]; 
 
 export const IMAGES = {
   hero: 'https://images.pexels.com/photos/13025947/pexels-photo-13025947.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',

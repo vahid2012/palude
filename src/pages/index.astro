@@ -4,9 +4,9 @@ import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { CATEGORIES, IMAGES, SITE } from '../data/site.ts';
 
-const title = 'Palude | Iranian Export Supplier & B2B Wholesale Sourcing Partner';
+const title = 'Iranian Export Supplier & Global B2B Sourcing | Palude';
 const description =
-  'Source Iranian saffron, pistachios, dates, Persian carpets, dried fruits, natural stone, bitumen and petrochemical products. Palude connects international B2B buyers with Iranian suppliers and export sourcing services.';
+  'Source Iranian agricultural products, food, carpets, natural stone, petrochemicals, fuels and copper. Palude supports international B2B buyers with product sourcing, export coordination and market-entry services.';
 
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -110,7 +110,38 @@ const featuredLinks = [
     alt: 'Industrial products and international shipping',
     tag: 'PETROCHEMICALS',
   },
-];
+  {
+    href: '/export/iranian-diesel-fuel-export/',
+    title: 'Diesel & Gas Oil',
+    desc: 'Technical sourcing enquiries for bulk diesel, subject to specification and compliance review.',
+    image: IMAGES.refinery,
+    alt: 'Petroleum refining and fuel storage infrastructure',
+    tag: 'ENERGY & FUELS',
+  },
+  {
+    href: '/export/jet-fuel-export-iran/',
+    title: 'Aviation Turbine Fuel',
+    desc: 'Aviation fuel sourcing information, quality requirements and compliance considerations.',
+    image: IMAGES.logistics,
+    alt: 'Aircraft and international aviation logistics',
+    tag: 'AVIATION FUELS',
+  },
+  {
+    href: '/export/iranian-copper-cathodes-ingots-export/',
+    title: 'Copper Cathodes & Ingots',
+    desc: 'Refined copper sourcing information for industrial procurement teams.',
+    image: IMAGES.market2,
+    alt: 'Industrial materials for international sourcing',
+    tag: 'METALS',
+  },
+  {
+    href: '/export/iranian-bread-export/',
+    title: 'Iranian Bread & Bakery',
+    desc: 'Bakery product sourcing for food importers and private-label distributors.',
+    image: IMAGES.market,
+    alt: 'Food products for international markets',
+    tag: 'FOOD PRODUCTS',
+  },
 
 const articles = [
   {
@@ -221,7 +252,7 @@ const articles = [
     </div>
   </section>
 
-  <!-- VALUE STRIP -->
+  <section class="container-wide py-10 sm:py-14"><div class="flex flex-col gap-4 rounded-2xl border border-border bg-secondary/50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"><div><p class="text-xs font-bold uppercase tracking-[0.18em] text-[#A47A40]">Market development services</p><h2 class="mt-2 font-display text-2xl font-bold text-foreground">Looking to build a business presence in Iran?</h2><p class="mt-2 max-w-2xl text-sm leading-7 text-foreground/70">Explore market-entry research, local representation and B2B product-development coordination, subject to compliance review.</p></div><a href="/iran-market-entry/" class="inline-flex shrink-0 rounded-lg bg-[#101E2D] px-6 py-3.5 text-sm font-bold text-white">Explore Iran Market Entry →</a></div></section>\n\n  <!-- VALUE STRIP -->
   <section class="border-b border-border bg-background">
     <div class="container-wide grid grid-cols-2 divide-x divide-border py-7 md:grid-cols-4">
       {[

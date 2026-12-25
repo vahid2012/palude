@@ -17,6 +17,9 @@ origin: "Tabriz & Qazvin, Iran"
 minOrder: "1 metric ton"
 primaryMarket: "Retail & Corporate Gifting"
 breadcrumbName: "Golden Almonds Iran Sourcing"
+hsCode: "080211 / 080212"
+hsCodeDescription: "Almonds, fresh or dried — in shell / shelled"
+hsCodeNote: "Use HS 0802.11 for almonds in shell and HS 0802.12 for shelled almonds. Roasted, salted, flavoured or otherwise prepared almonds, and mixed retail gift boxes containing saffron or other goods, may require a different classification."
 ---
 
 Iran grows almonds in the cooler northwestern provinces — Tabriz, Qazvin, Hamedan — and the Iranian almond (badam) is a distinct product from the California-origin almond that dominates most international retail shelves. Smaller, denser, higher in oil and with a more pronounced almond flavour, the Iranian almond occupies the premium end of the global almond trade, and the "golden" selection — uniformly sized, light-skinned, intact kernels — is the grade that international roasters, confectioners and gift-box assemblers specify. This page covers the **Golden Almonds Direct Sourcing Iran** workflow and the **Saffron Nuts Gift Box Wholesale** value-added programme that pairs Iranian almonds with the country's other premium food exports into a single consolidated SKU for retail and corporate gifting buyers.
