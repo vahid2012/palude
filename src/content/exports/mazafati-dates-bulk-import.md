@@ -21,6 +21,9 @@ origin: "Bam & Jiroft, Iran"
 minOrder: "2 metric tons"
 primaryMarket: "GCC & South Asia"
 breadcrumbName: "Mazafati Dates Bulk Import"
+hsCode: "080410"
+hsCodeDescription: "Dates, fresh or dried"
+hsCodeNote: "HS 0804.10 is the international heading for dates. Any prepared, stuffed, paste or otherwise processed product may classify differently."
 ---
 
 Mazafati is the Iranian date variety that built the country's fresh-date export trade. Soft, dark, moist and almost caramel in flavour, the Mazafati date (called Mozafati in some transliterations) is the date that Middle Eastern, South Asian and increasingly European retail customers reach for at Ramadan and year-round. For a B2B buyer, the Mazafati category is defined by two growing regions — Bam and Jiroft — and by a packaging discipline called selective layering that separates export-grade dates from domestic-grade fruit. This page is the sourcing framework Palude applies to **Mazafati Dates Bam vs Jiroft Wholesale** orders, to **Selective Layering Mazafati Dates Bulk Import** specifications, and to the broader Iranian dried-fruit and stuffed-date programmes international buyers run alongside their date volumes.
