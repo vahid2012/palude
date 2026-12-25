@@ -31,6 +31,10 @@ export const MAIN_NAV: NavItem[] = [
   { label: 'Petrochemicals', href: '/export/iranian-polyethylene-film-grade/' },
   { label: 'Food Products', href: '/export/golden-almonds-iran-sourcing/' },
   { label: 'Urmia Apples', href: '/export/urmia-apple-export-wholesale/' },
+  { label: 'Diesel & Jet Fuel', href: '/export/iranian-diesel-fuel-export/' },
+  { label: 'Copper Cathodes', href: '/export/iranian-copper-cathodes-ingots-export/' },
+  { label: 'Iranian Bread', href: '/export/iranian-bread-export/' },
+  { label: 'Iran Market Entry', href: '/iran-market-entry/' },
   { label: 'Blog', href: '/blog/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
@@ -177,7 +181,34 @@ export const CATEGORIES: Category[] = [
       'Urmia apple exporter B2B',
     ],
   },
-];
+  {
+    slug: 'diesel-fuel',
+    label: 'Diesel & Jet Fuel',
+    href: '/export/iranian-diesel-fuel-export/',
+    blurb: 'Technical sourcing information for diesel, gas oil and aviation turbine fuel enquiries, subject to legal eligibility and product verification.',
+    image: IMAGES.refinery,
+    alt: 'Petroleum refining and fuel storage infrastructure',
+    keywords: ['Diesel fuel export from Iran', 'Jet fuel sourcing', 'Bulk gas oil procurement'],
+  },
+  {
+    slug: 'copper',
+    label: 'Copper Cathodes & Ingots',
+    href: '/export/iranian-copper-cathodes-ingots-export/',
+    blurb: 'Refined copper cathode and ingot sourcing information for industrial manufacturers and qualified metal buyers.',
+    image: IMAGES.market2,
+    alt: 'Industrial metal and refined copper sourcing',
+    keywords: ['Copper cathode export', 'Refined copper ingots', 'Copper cathode HS code 740311'],
+  },
+  {
+    slug: 'bread',
+    label: 'Iranian Bread',
+    href: '/export/iranian-bread-export/',
+    blurb: 'Bakery product sourcing for importers, food distributors and private-label programmes.',
+    image: IMAGES.market,
+    alt: 'Food products for international wholesale markets',
+    keywords: ['Iranian bread export', 'Persian bread wholesale', 'Industrial bakery supply'],
+  },
+]; 
 
 export const IMAGES = {
   hero: 'https://images.pexels.com/photos/13025947/pexels-photo-13025947.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
