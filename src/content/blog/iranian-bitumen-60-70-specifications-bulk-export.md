@@ -13,7 +13,7 @@ readingTime: "9 min read"
 breadcrumbName: "Iranian Bitumen 60/70 Specifications"
 ---
 
-Bitumen 60/70 is the penetration grade that defines the global road-construction bitumen trade, and Iran is one of the world's largest exporters of it. Produced from Iranian heavy crude at refineries in Tehran, Isfahan, Tabriz and Bandar Abbas, Iranian 60/70 bitumen lands at destination competitively against Gulf, South Korean and Venezuelan origin, and is the grade most often specified by road contractors, asphalt plants and government infrastructure programmes. This guide is the technical specification and packaging framework we apply to every [Iranian bitumen 60/70 bulk export](/export/persian-travertine-marble-supplier/) shipment, and it is the framework we recommend buyers require from any bitumen supplier they evaluate.
+Bitumen 60/70 is the penetration grade that defines the global road-construction bitumen trade, and Iran is one of the world's largest exporters of it. Produced from Iranian heavy crude at refineries in Tehran, Isfahan, Tabriz and Bandar Abbas, Iranian 60/70 bitumen lands at destination competitively against Gulf, South Korean and Venezuelan origin, and is the grade most often specified by road contractors, asphalt plants and government infrastructure programmes. This guide is the technical specification and packaging framework we apply to every [Iranian bitumen 60/70 bulk export](/export/iranian-bitumen-60-70-bulk-export/) shipment, and it is the framework we recommend buyers require from any bitumen supplier they evaluate.
 
 ## What "60/70" means and why it is the standard paving grade
 
