@@ -74,7 +74,7 @@ const featuredLinks = [
     href: '/export/iranian-saffron-super-negin/',
     title: 'Iranian Super Negin Saffron',
     desc: 'Premium saffron sourcing for wholesale and international food markets.',
-    image: IMAGES.saffron,
+    image: IMAGES.saffron2,
     alt: 'Premium Iranian Super Negin saffron threads',
     tag: 'AGRICULTURAL',
   },
@@ -82,15 +82,15 @@ const featuredLinks = [
     href: '/export/bulk-fandoghi-pistachios-wholesale/',
     title: 'Iranian Pistachios',
     desc: 'Wholesale pistachio sourcing with product specifications and packaging options.',
-    image: IMAGES.market,
-    alt: 'Iranian agricultural products for wholesale export',
+    image: IMAGES.pistachios2,
+    alt: 'Close-up of Iranian pistachios for wholesale export',
     tag: 'NUTS & DRIED FRUITS',
   },
   {
     href: '/export/mazafati-dates-bulk-import/',
     title: 'Mazafati Dates',
     desc: 'Iranian date sourcing with attention to grading, packaging and cold-chain needs.',
-    image: IMAGES.dates,
+    image: IMAGES.dates2,
     alt: 'Iranian Mazafati dates for international buyers',
     tag: 'FRESH PRODUCE',
   },
@@ -98,16 +98,16 @@ const featuredLinks = [
     href: '/export/persian-rug-9x12-hand-knotted/',
     title: 'Persian Hand-Knotted Rugs',
     desc: 'Traditional Persian carpet sourcing for wholesale and specialty buyers.',
-    image: IMAGES.market,
-    alt: 'Persian traditional export products',
+    image: IMAGES.carpet2,
+    alt: 'Traditional Persian hand-knotted carpet',
     tag: 'HANDICRAFTS',
   },
   {
     href: '/export/iranian-polyethylene-film-grade/',
     title: 'Iranian Polyethylene',
     desc: 'Polyethylene sourcing for industrial and manufacturing requirements.',
-    image: IMAGES.logistics2,
-    alt: 'Industrial products and international shipping',
+    image: IMAGES.petrochem2,
+    alt: 'Petrochemical production and industrial storage facilities',
     tag: 'PETROCHEMICALS',
   },
   {
@@ -122,24 +122,24 @@ const featuredLinks = [
     href: '/export/jet-fuel-export-iran/',
     title: 'Aviation Turbine Fuel',
     desc: 'Aviation fuel sourcing information, quality requirements and compliance considerations.',
-    image: IMAGES.logistics,
-    alt: 'Aircraft and international aviation logistics',
+    image: CATEGORIES.find((category) => category.slug === 'jet-fuel')!.image,
+    alt: 'Commercial aircraft at an airport for aviation fuel sourcing',
     tag: 'AVIATION FUELS',
   },
   {
     href: '/export/iranian-copper-cathodes-ingots-export/',
     title: 'Copper Cathodes & Ingots',
     desc: 'Refined copper sourcing information for industrial procurement teams.',
-    image: IMAGES.market2,
-    alt: 'Industrial materials for international sourcing',
+    image: CATEGORIES.find((category) => category.slug === 'copper')!.image,
+    alt: 'Refined copper cathodes and industrial copper materials',
     tag: 'METALS',
   },
   {
     href: '/export/iranian-bread-export/',
     title: 'Iranian Bread & Bakery',
     desc: 'Bakery product sourcing for food importers and private-label distributors.',
-    image: IMAGES.market,
-    alt: 'Food products for international markets',
+    image: CATEGORIES.find((category) => category.slug === 'bread')!.image,
+    alt: 'Iranian bread and bakery products',
     tag: 'FOOD PRODUCTS',
   },
 ];
@@ -149,22 +149,22 @@ const articles = [
     href: '/blog/how-to-import-iranian-saffron-b2b-guide/',
     title: 'How to Import Iranian Saffron: A B2B Buyer Guide',
     desc: 'Understand saffron grades, specifications, packaging and sourcing.',
-    image: IMAGES.saffron,
-    alt: 'Iranian saffron export sourcing guide',
+    image: IMAGES.giftbox,
+    alt: 'Saffron gift packaging and Iranian saffron sourcing',
   },
   {
     href: '/blog/iran-export-documentation-checklist/',
     title: 'Iran Export Documentation Checklist',
     desc: 'An overview of the documents involved in international export transactions.',
-    image: IMAGES.logistics,
-    alt: 'International freight and export documentation',
+    image: IMAGES.support,
+    alt: 'Export coordination and international trade support',
   },
   {
     href: '/blog/shipping-dates-from-iran-cold-chain/',
     title: 'Shipping Dates from Iran: Cold-Chain Logistics',
     desc: 'Important considerations for handling and transporting Iranian dates.',
-    image: IMAGES.dates,
-    alt: 'Iranian dates prepared for export',
+    image: IMAGES.dates2,
+    alt: 'Mazafati dates prepared for cold-chain export',
   },
 ];
 ---
@@ -185,6 +185,7 @@ const articles = [
         loading="eager"
         fetchpriority="high"
       />
+      <span class="pointer-events-none absolute bottom-4 right-4 z-10 rounded-md border border-white/30 bg-[#101E2D]/45 px-3 py-1.5 text-[10px] font-extrabold tracking-[0.22em] text-white/85">PALUDE.IR</span>
       <div class="absolute inset-0 bg-gradient-to-r from-[#101E2D] via-[#101E2D]/95 to-[#101E2D]/55"></div>
     </div>
 
@@ -233,13 +234,14 @@ const articles = [
         <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-white/5 p-3 shadow-2xl">
           <img
         decoding="async"
-            src={IMAGES.market}
-            alt="Iranian products and wholesale sourcing opportunities"
+            src={IMAGES.handshake}
+            alt="Business sourcing partnership and international trade"
             class="h-[430px] w-full rounded-xl object-cover"
             width="940"
             height="650"
             loading="lazy"
           />
+          <span class="pointer-events-none absolute bottom-5 right-5 z-10 rounded-md border border-white/30 bg-[#101E2D]/55 px-3 py-1.5 text-[10px] font-extrabold tracking-[0.22em] text-white/90">PALUDE.IR</span>
           <div class="absolute inset-x-6 bottom-6 rounded-xl border border-white/20 bg-[#101E2D]/90 p-5 backdrop-blur-md">
             <p class="text-xs font-semibold tracking-[0.18em] text-[#D5B477]">FROM IRAN TO THE WORLD</p>
             <p class="mt-2 text-xl font-bold text-white">A Single Point for Global Sourcing</p>
@@ -313,6 +315,7 @@ const articles = [
             height="650"
             loading="lazy"
           />
+          <span class="pointer-events-none absolute bottom-3 right-3 z-10 rounded-md border border-white/35 bg-[#101E2D]/55 px-2.5 py-1.5 text-[9px] font-extrabold tracking-[0.2em] text-white/90">PALUDE.IR</span>
         </div>
         <div class="absolute -bottom-6 -left-4 max-w-[260px] rounded-xl border border-border bg-background p-5 shadow-xl sm:-left-8">
           <p class="text-xs font-bold tracking-widest text-[#B28A4F]">OUR APPROACH</p>
@@ -367,6 +370,7 @@ const articles = [
                 width="940"
                 height="650"
               />
+              <span class="pointer-events-none absolute bottom-3 right-3 z-10 rounded-md border border-white/35 bg-[#101E2D]/55 px-2.5 py-1.5 text-[9px] font-extrabold tracking-[0.2em] text-white/90">PALUDE.IR</span>
               <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent"></div>
               <h3 class="absolute bottom-5 left-5 right-5 font-display text-xl font-bold text-white">
                 {cat.label}
@@ -419,6 +423,7 @@ const articles = [
               width="940"
               height="650"
             />
+            <span class="pointer-events-none absolute bottom-3 right-3 z-10 rounded-md border border-white/35 bg-[#101E2D]/55 px-2.5 py-1.5 text-[9px] font-extrabold tracking-[0.2em] text-white/90">PALUDE.IR</span>
             <span class="absolute left-4 top-4 rounded-md bg-[#101E2D]/90 px-3 py-2 text-[10px] font-bold tracking-widest text-[#E1C18A]">
               {product.tag}
             </span>
@@ -511,13 +516,14 @@ const articles = [
       <div class="overflow-hidden rounded-2xl">
         <img
         decoding="async"
-          src={IMAGES.logistics2}
-          alt="Global cargo shipping and international export transportation"
+          src={IMAGES.team}
+          alt="International trade team coordinating export sourcing"
           class="h-[330px] w-full object-cover sm:h-[420px]"
           loading="lazy"
           width="940"
           height="650"
         />
+        <span class="pointer-events-none absolute bottom-3 right-3 z-10 rounded-md border border-white/35 bg-[#101E2D]/55 px-2.5 py-1.5 text-[9px] font-extrabold tracking-[0.2em] text-white/90">PALUDE.IR</span>
       </div>
 
       <div>
@@ -572,7 +578,7 @@ const articles = [
           href={post.href}
           class="group overflow-hidden rounded-xl border border-border bg-background transition hover:-translate-y-1 hover:shadow-lg"
         >
-          <div class="h-52 overflow-hidden">
+          <div class="relative h-52 overflow-hidden">
             <img
         decoding="async"
               src={post.image}
@@ -582,6 +588,7 @@ const articles = [
               width="940"
               height="650"
             />
+            <span class="pointer-events-none absolute bottom-3 right-3 z-10 rounded-md border border-white/35 bg-[#101E2D]/55 px-2.5 py-1.5 text-[9px] font-extrabold tracking-[0.2em] text-white/90">PALUDE.IR</span>
           </div>
           <div class="p-6">
             <h3 class="font-display text-lg font-bold leading-7 text-foreground">
