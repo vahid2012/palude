@@ -24,6 +24,7 @@ export type NavItem = {
 
 export const MAIN_NAV: NavItem[] = [
   { label: 'Export Products', href: '/export/' },
+  { label: 'Bitumen', href: '/export/iranian-bitumen-60-70-bulk-export/' },
   { label: 'Energy & Fuels', href: '/export/iranian-diesel-fuel-export/' },
   { label: 'Copper Cathodes', href: '/export/iranian-copper-cathodes-ingots-export/' },
   { label: 'Iranian Bread', href: '/export/iranian-bread-export/' },
@@ -131,14 +132,13 @@ export const CATEGORIES: Category[] = [
     label: 'Minerals & Industrial',
     href: '/export/persian-travertine-marble-supplier/',
     blurb:
-      'Persian travertine and marble slabs, plus Iranian bitumen 60/70 in bulk for road construction export.',
+      'Persian travertine and marble slabs for architectural, façade and construction projects.',
     image:
       'https://images.pexels.com/photos/37845014/pexels-photo-37845014.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     alt: 'Aerial view of a Persian travertine and marble quarry face',
     keywords: [
       'Direct Iranian Sourcing Export Travertine Marble',
       'Persian Marble Slabs Supplier',
-      'Iranian Bitumen 60/70 Bulk Export',
     ],
   },
   {
