@@ -97,7 +97,7 @@ A generic brochure is not a substitute for a batch certificate. The certificate 
 
 The internationally harmonised six-digit code generally used for petroleum bitumen is:
 
-<escape>**HS 2713.20 — Petroleum bitumen, obtained from bituminous minerals.**</escape>
+**HS 2713.20 — Petroleum bitumen, obtained from bituminous minerals.**
 
 This sits under heading 2713, which covers petroleum coke, petroleum bitumen and certain other residues of petroleum oils or oils obtained from bituminous minerals. The United Nations classification identifies 271320 as “Petroleum bitumen; obtained from bituminous minerals”.
 
