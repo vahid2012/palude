@@ -176,6 +176,7 @@ const articles = [
   <section class="relative isolate overflow-hidden bg-[#101E2D] text-white">
     <div class="absolute inset-0 -z-10">
       <img
+        decoding="async"
         src={IMAGES.logistics}
         alt="International shipping and Iranian export logistics"
         class="h-full w-full object-cover opacity-30"
@@ -231,12 +232,14 @@ const articles = [
       <div class="relative hidden lg:block">
         <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-white/5 p-3 shadow-2xl">
           <img
+        decoding="async"
             src={IMAGES.market}
             alt="Iranian products and wholesale sourcing opportunities"
             class="h-[430px] w-full rounded-xl object-cover"
             width="940"
             height="650"
-            loading="eager"
+            loading="lazy"
+            decoding="async"
           />
           <div class="absolute inset-x-6 bottom-6 rounded-xl border border-white/20 bg-[#101E2D]/90 p-5 backdrop-blur-md">
             <p class="text-xs font-semibold tracking-[0.18em] text-[#D5B477]">FROM IRAN TO THE WORLD</p>
@@ -303,6 +306,7 @@ const articles = [
       <div class="relative">
         <div class="overflow-hidden rounded-2xl">
           <img
+        decoding="async"
             src={IMAGES.logistics2}
             alt="International freight transportation and export logistics"
             class="h-[350px] w-full object-cover sm:h-[440px]"
@@ -356,6 +360,7 @@ const articles = [
           >
             <div class="relative h-56 overflow-hidden">
               <img
+        decoding="async"
                 src={cat.image}
                 alt={cat.alt}
                 class="h-full w-full object-cover transition duration-700 group-hover:scale-110"
@@ -407,6 +412,7 @@ const articles = [
         >
           <div class="relative h-56 overflow-hidden">
             <img
+        decoding="async"
               src={product.image}
               alt={product.alt}
               class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
@@ -505,6 +511,7 @@ const articles = [
     <div class="container-wide grid items-center gap-12 lg:grid-cols-2">
       <div class="overflow-hidden rounded-2xl">
         <img
+        decoding="async"
           src={IMAGES.logistics2}
           alt="Global cargo shipping and international export transportation"
           class="h-[330px] w-full object-cover sm:h-[420px]"
@@ -568,6 +575,7 @@ const articles = [
         >
           <div class="h-52 overflow-hidden">
             <img
+        decoding="async"
               src={post.image}
               alt={post.alt}
               class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
