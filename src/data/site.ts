@@ -112,6 +112,21 @@ export const CATEGORIES: Category[] = [
     ],
   },
   {
+    slug: 'bitumen',
+    label: 'Iranian Bitumen',
+    href: '/export/iranian-bitumen-60-70-bulk-export/',
+    blurb:
+      'Iranian petroleum bitumen 60/70 and 80/100 for road construction buyers, with grade-specific documentation, packing and destination review.',
+    image: 'https://images.pexels.com/photos/34053335/pexels-photo-34053335.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    alt: 'Asphalt road paving work for petroleum bitumen road construction',
+    keywords: [
+      'Iranian Bitumen 60/70 Supplier',
+      'Petroleum Bitumen HS Code 271320',
+      'Bulk Bitumen Export for Road Construction',
+      'Iranian Bitumen 80/100',
+    ],
+  },
+  {
     slug: 'minerals-industrial',
     label: 'Minerals & Industrial',
     href: '/export/persian-travertine-marble-supplier/',
