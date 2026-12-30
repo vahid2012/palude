@@ -18,20 +18,7 @@ const websiteSchema = {
   inLanguage: 'en',
 };
 
-const organizationSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'Palude',
-  url: SITE.url,
-  email: SITE.email,
-  telephone: SITE.phoneE164,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Urmia',
-    addressRegion: 'West Azerbaijan',
-    addressCountry: 'IR',
-  },
-};
+
 
 const processSteps = [
   {
@@ -133,30 +120,7 @@ const featuredLinks = [
     alt: 'Petroleum refining and fuel storage infrastructure',
     tag: 'ENERGY & FUELS',
   },
-  {
-    href: '/export/jet-fuel-export-iran/',
-    title: 'Aviation Turbine Fuel',
-    desc: 'Aviation fuel sourcing information, quality requirements and compliance considerations.',
-    image: CATEGORIES.find((category) => category.slug === 'jet-fuel')!.image,
-    alt: 'Commercial aircraft at an airport for aviation fuel sourcing',
-    tag: 'AVIATION FUELS',
-  },
-  {
-    href: '/export/iranian-copper-cathodes-ingots-export/',
-    title: 'Copper Cathodes & Ingots',
-    desc: 'Refined copper sourcing information for industrial procurement teams.',
-    image: CATEGORIES.find((category) => category.slug === 'copper')!.image,
-    alt: 'Refined copper cathodes and industrial copper materials',
-    tag: 'METALS',
-  },
-  {
-    href: '/export/iranian-bread-export/',
-    title: 'Iranian Bread & Bakery',
-    desc: 'Bakery product sourcing for food importers and private-label distributors.',
-    image: CATEGORIES.find((category) => category.slug === 'bread')!.image,
-    alt: 'Iranian bread and bakery products',
-    tag: 'FOOD PRODUCTS',
-  },
+
 ];
 
 const articles = [
@@ -184,7 +148,7 @@ const articles = [
 ];
 ---
 
-<Layout title={title} description={description} jsonLd={[websiteSchema, organizationSchema]}>
+<Layout title={title} description={description} jsonLd={websiteSchema}>
   <Breadcrumbs items={[]} />
 
   <!-- HERO -->
@@ -370,7 +334,7 @@ const articles = [
       </div>
 
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {CATEGORIES.map((cat) => (
+        {CATEGORIES.slice(0, 6).map((cat) => (
           <a
             href={cat.href}
             class="group overflow-hidden rounded-xl border border-[#E3DED3] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl"
