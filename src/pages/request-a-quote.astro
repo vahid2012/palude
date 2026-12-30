@@ -197,8 +197,8 @@ const contactSchema = {
         '\nDestination: ' + destination + '\nIncoterms: ' + incoterm +
         '\n\n' + (data.get('message') || '');
       var subject = 'RFQ — ' + product + ' / ' + quantity + ' / ' + destination;
-      var mailto = 'mailto:' + "info@palude.ir" + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      status.textContent = 'Your email application should open with the RFQ prepared. Important: this website has not sent your request. Please press Send in your email application. If no email application opens, email info@palude.ir directly. Your form entries have been kept on this page.';
+      var mailto = 'mailto:' + SITE.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      status.textContent = 'Your email application should open with the RFQ prepared. Important: this website has not sent your request. Please press Send in your email application. If no email application opens, email Sanat.abr@gmail.com directly. Your form entries have been kept on this page.';
       status.classList.remove('hidden');
       window.location.href = mailto;
     });
