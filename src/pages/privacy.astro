@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../data/site.ts';
+
+const title = 'Privacy Notice | Palude';
+const description = 'How Palude collects, uses, stores and protects information submitted through its B2B quotation request form.';
+---
+
+<Layout title={title} description={description}>
+  <Breadcrumbs items={[{ label: 'Privacy Notice', href: '/privacy/' }]} />
+  <section class="container-wide max-w-4xl py-14 sm:py-20">
+    <p class="text-sm font-semibold uppercase tracking-wider text-accent">Privacy</p>
+    <h1 class="mt-3 font-display text-4xl font-extrabold text-foreground">Privacy Notice</h1>
+    <p class="mt-4 text-sm text-muted-foreground">Last updated: 30 December 2026</p>
+
+    <div class="prose-palude mt-8 max-w-none">
+      <h2>Information we collect</h2>
+      <p>When you submit a quotation request, Palude collects the information you enter: your name, company (if supplied), business email address, product and grade, requested quantity, destination, preferred Incoterms and any additional message.</p>
+
+      <h2>Why we use it</h2>
+      <p>We use this information to review your business enquiry, assess product and destination requirements, contact you about the request and maintain a record of the commercial discussion. We do not sell RFQ information.</p>
+
+      <h2>Storage and retention</h2>
+      <p>RFQ submissions are stored in a Cloudflare D1 database configured for the European Union region. We intend to retain RFQ records for up to 12 months from submission and then delete them, unless a longer period is required for an active business relationship, legal obligations or dispute handling. Basic abuse-prevention records use a one-way hash of the request IP address and are automatically cleared after their short operational window.</p>
+
+      <h2>Sharing and service providers</h2>
+      <p>Information is processed by Palude and its infrastructure provider, Cloudflare, to operate the form and database. We do not make RFQ details public. We may disclose information where required by applicable law or to protect legal rights.</p>
+
+      <h2>Your choices and requests</h2>
+      <p>You may ask us to access, correct or delete information submitted through the RFQ form, subject to applicable legal requirements, by emailing <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Please include enough detail for us to identify the relevant enquiry.</p>
+
+      <h2>Security and contact</h2>
+      <p>We use server-side validation, request-size limits and basic abuse controls. No internet transmission or storage method can be guaranteed completely secure. For privacy questions, contact <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+</Layout>

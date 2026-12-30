@@ -1,12 +1,11 @@
 
 ---
 import Layout from '../layouts/Layout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { CATEGORIES, IMAGES, SITE } from '../data/site.ts';
 
-const title = 'Iranian Export Supplier & Global B2B Sourcing | Palude';
+const title = 'Iran Exporter & B2B Sourcing Partner | Iranian Products | Palude';
 const description =
-  'Source Iranian agricultural products, food, carpets, natural stone, petrochemicals, fuels and copper. Palude supports international B2B buyers with product sourcing, export coordination and market-entry services.';
+  'Palude is an Iran-based export and B2B sourcing partner for international buyers. Explore Iranian saffron, pistachios, dates, stone, carpets, petrochemicals and metals, with supplier sourcing and export coordination.';
 
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -17,6 +16,8 @@ const websiteSchema = {
   description,
   inLanguage: 'en',
 };
+
+
 
 const processSteps = [
   {
@@ -118,30 +119,7 @@ const featuredLinks = [
     alt: 'Petroleum refining and fuel storage infrastructure',
     tag: 'ENERGY & FUELS',
   },
-  {
-    href: '/export/jet-fuel-export-iran/',
-    title: 'Aviation Turbine Fuel',
-    desc: 'Aviation fuel sourcing information, quality requirements and compliance considerations.',
-    image: CATEGORIES.find((category) => category.slug === 'jet-fuel')!.image,
-    alt: 'Commercial aircraft at an airport for aviation fuel sourcing',
-    tag: 'AVIATION FUELS',
-  },
-  {
-    href: '/export/iranian-copper-cathodes-ingots-export/',
-    title: 'Copper Cathodes & Ingots',
-    desc: 'Refined copper sourcing information for industrial procurement teams.',
-    image: CATEGORIES.find((category) => category.slug === 'copper')!.image,
-    alt: 'Refined copper cathodes and industrial copper materials',
-    tag: 'METALS',
-  },
-  {
-    href: '/export/iranian-bread-export/',
-    title: 'Iranian Bread & Bakery',
-    desc: 'Bakery product sourcing for food importers and private-label distributors.',
-    image: CATEGORIES.find((category) => category.slug === 'bread')!.image,
-    alt: 'Iranian bread and bakery products',
-    tag: 'FOOD PRODUCTS',
-  },
+
 ];
 
 const articles = [
@@ -170,8 +148,6 @@ const articles = [
 ---
 
 <Layout title={title} description={description} jsonLd={websiteSchema}>
-  <Breadcrumbs items={[]} />
-
   <!-- HERO -->
   <section class="relative isolate overflow-hidden bg-[#101E2D] text-white">
     <div class="absolute inset-0 -z-10">
@@ -185,7 +161,6 @@ const articles = [
         loading="eager"
         fetchpriority="high"
       />
-      <span class="pointer-events-none absolute bottom-4 right-4 z-10 rounded-md border border-white/30 bg-[#101E2D]/45 px-3 py-1.5 text-[10px] font-extrabold tracking-[0.22em] text-white/85">PALUDE.IR</span>
       <div class="absolute inset-0 bg-gradient-to-r from-[#101E2D] via-[#101E2D]/95 to-[#101E2D]/55"></div>
     </div>
 
@@ -198,20 +173,27 @@ const articles = [
         </div>
 
         <h1 class="font-display text-4xl font-extrabold leading-[1.15] tracking-tight text-white text-balance sm:text-5xl lg:text-6xl">
-          Iranian Products,
-          <span class="text-[#D5B477]">Sourced for Global B2B Buyers</span>
+          Iranian Export Supply & Sourcing,
+          <span class="text-[#D5B477]">Built Around Your Business</span>
         </h1>
 
         <p class="mt-7 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
-          Discover Iranian saffron, pistachios, dates, apples, Persian carpets, natural stone, polyethylene, diesel, jet fuel, copper and bakery products. Palude helps international B2B buyers explore sourcing, export coordination and Iran market-entry services, subject to product availability and legal eligibility.
+          Palude works as both a direct exporter for selected products and a sourcing partner connecting international buyers with suitable Iranian producers and suppliers. Explore agricultural goods, food, Persian carpets, natural stone, petrochemicals and metals, with product-specific export coordination subject to availability, due diligence and applicable trade rules.
         </p>
+
+        <div class="mt-5 max-w-2xl rounded-lg border border-[#D5B477]/25 bg-white/[0.04] px-4 py-3">
+          <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D5B477]">The meaning behind our name</p>
+          <p class="mt-1 text-sm font-semibold leading-6 text-white">
+            PALUDE — Partnership And Logistics for Unified Distribution &amp; Export
+          </p>
+        </div>
 
         <div class="mt-9 flex flex-col gap-3 sm:flex-row">
           <a
-            href="/contact/"
+            href="/request-a-quote/"
             class="inline-flex min-h-14 items-center justify-center rounded-lg bg-[#C69B58] px-8 py-4 text-sm font-bold text-[#101E2D] shadow-xl transition hover:bg-[#D8B77E]"
           >
-            Request a Business Quote
+            Submit an RFQ
             <span class="ml-3 text-lg">→</span>
           </a>
 
@@ -241,7 +223,6 @@ const articles = [
             height="650"
             loading="lazy"
           />
-          <span class="pointer-events-none absolute bottom-5 right-5 z-10 rounded-md border border-white/30 bg-[#101E2D]/55 px-3 py-1.5 text-[10px] font-extrabold tracking-[0.22em] text-white/90">PALUDE.IR</span>
           <div class="absolute inset-x-6 bottom-6 rounded-xl border border-white/20 bg-[#101E2D]/90 p-5 backdrop-blur-md">
             <p class="text-xs font-semibold tracking-[0.18em] text-[#D5B477]">FROM IRAN TO THE WORLD</p>
             <p class="mt-2 text-xl font-bold text-white">A Single Point for Global Sourcing</p>
@@ -275,6 +256,16 @@ const articles = [
     </div>
   </section>
 
+  <section class="border-b border-border bg-white py-8">
+    <div class="container-wide flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#A47A40]">International buyer enquiries</p>
+        <p class="mt-1 text-sm font-semibold text-[#172536]">China · India · UAE · Europe · Russia & CIS · Other markets</p>
+      </div>
+      <p class="max-w-xl text-xs leading-6 text-foreground/60">Each enquiry is reviewed against product availability, destination requirements, applicable trade restrictions and end-user compliance before commercial terms are confirmed.</p>
+    </div>
+  </section>
+
   <!-- INTRO -->
   <section class="container-wide py-20 sm:py-28">
     <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
@@ -292,7 +283,7 @@ const articles = [
         </p>
 
         <p class="mt-4 text-base leading-8 text-foreground/75">
-          Palude focuses on connecting overseas buyers with sourcing opportunities in Iran. We work across different product categories, helping buyers define requirements, explore supply options and coordinate the export process.
+          Palude operates through two clearly defined commercial routes: direct export for selected products where supply and export arrangements are confirmed, and supplier sourcing for buyers who need a suitable Iranian producer. The role, product specifications, availability, commercial terms and export responsibilities are clarified for each enquiry before any commitment.
         </p>
 
         <a
@@ -315,7 +306,6 @@ const articles = [
             height="650"
             loading="lazy"
           />
-          <span class="pointer-events-none absolute bottom-3 right-3 z-10 rounded-md border border-white/35 bg-[#101E2D]/55 px-2.5 py-1.5 text-[9px] font-extrabold tracking-[0.2em] text-white/90">PALUDE.IR</span>
         </div>
         <div class="absolute -bottom-6 -left-4 max-w-[260px] rounded-xl border border-border bg-background p-5 shadow-xl sm:-left-8">
           <p class="text-xs font-bold tracking-widest text-[#B28A4F]">OUR APPROACH</p>
@@ -355,7 +345,7 @@ const articles = [
       </div>
 
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {CATEGORIES.map((cat) => (
+        {CATEGORIES.slice(0, 6).map((cat) => (
           <a
             href={cat.href}
             class="group overflow-hidden rounded-xl border border-[#E3DED3] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl"
@@ -370,7 +360,6 @@ const articles = [
                 width="940"
                 height="650"
               />
-              <span class="pointer-events-none absolute bottom-3 right-3 z-10 rounded-md border border-white/35 bg-[#101E2D]/55 px-2.5 py-1.5 text-[9px] font-extrabold tracking-[0.2em] text-white/90">PALUDE.IR</span>
               <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent"></div>
               <h3 class="absolute bottom-5 left-5 right-5 font-display text-xl font-bold text-white">
                 {cat.label}
@@ -423,7 +412,6 @@ const articles = [
               width="940"
               height="650"
             />
-            <span class="pointer-events-none absolute bottom-3 right-3 z-10 rounded-md border border-white/35 bg-[#101E2D]/55 px-2.5 py-1.5 text-[9px] font-extrabold tracking-[0.2em] text-white/90">PALUDE.IR</span>
             <span class="absolute left-4 top-4 rounded-md bg-[#101E2D]/90 px-3 py-2 text-[10px] font-bold tracking-widest text-[#E1C18A]">
               {product.tag}
             </span>
@@ -523,7 +511,6 @@ const articles = [
           width="940"
           height="650"
         />
-        <span class="pointer-events-none absolute bottom-3 right-3 z-10 rounded-md border border-white/35 bg-[#101E2D]/55 px-2.5 py-1.5 text-[9px] font-extrabold tracking-[0.2em] text-white/90">PALUDE.IR</span>
       </div>
 
       <div>
@@ -588,7 +575,6 @@ const articles = [
               width="940"
               height="650"
             />
-            <span class="pointer-events-none absolute bottom-3 right-3 z-10 rounded-md border border-white/35 bg-[#101E2D]/55 px-2.5 py-1.5 text-[9px] font-extrabold tracking-[0.2em] text-white/90">PALUDE.IR</span>
           </div>
           <div class="p-6">
             <h3 class="font-display text-lg font-bold leading-7 text-foreground">

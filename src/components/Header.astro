@@ -1,241 +1,82 @@
-
 ---
-import { SITE, MAIN_NAV, CATEGORIES } from '../data/site.ts';
+import { SITE, CATEGORIES } from '../data/site.ts';
 import Logo from './Logo.astro';
 
 const pathname = Astro.url.pathname;
-
-const isActive = (href: string) => {
-  if (href === '/') return pathname === '/';
-  return pathname === href || pathname.startsWith(href);
-};
-
-const navigation = MAIN_NAV.slice(1);
+const isActive = (href: string) => pathname === href || (href !== '/' && pathname.startsWith(href));
 const whatsappUrl = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('Hello Palude, I would like to discuss a business enquiry.')}`;
 ---
 
 <header class="sticky top-0 z-50 border-b border-[#E7E5DF] bg-white/95 shadow-sm backdrop-blur-xl">
-
-  <!-- Top information bar -->
   <div class="hidden border-b border-[#E7E5DF] bg-[#101E2D] text-white sm:block">
     <div class="container-wide flex min-h-9 items-center justify-between gap-4 text-[11px] font-medium tracking-wide">
-      <p class="text-white/75">
-        IRANIAN EXPORT SOURCING & INTERNATIONAL B2B TRADE
-      </p>
-
+      <p class="text-white/75">IRANIAN EXPORT SUPPLY · GLOBAL B2B SOURCING</p>
       <div class="flex items-center gap-5">
-        <span class="text-[#D5B477]">Wholesale & Export Inquiries</span>
-        {SITE.phoneE164 && (
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-1.5 font-bold text-[#082B18] transition hover:bg-[#49E184]" aria-label="Chat with Palude on WhatsApp">
-            <span aria-hidden="true">◉</span> WhatsApp Us ↗
-          </a>
-        )}
+        <span class="text-[#D5B477]">Wholesale & Export Enquiries</span>
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#25D366] px-4 py-1.5 font-bold text-[#082B18] transition hover:bg-[#49E184]" aria-label="Contact Palude on WhatsApp">WhatsApp ↗</a>
       </div>
     </div>
   </div>
 
-  <!-- Main navigation -->
   <div class="container-wide flex min-h-[76px] items-center justify-between gap-5">
-
-    <!-- Brand -->
-    <a
-      href="/"
-      class="flex shrink-0 items-center gap-2.5"
-      aria-label={`${SITE.name} homepage`}
-    >
+    <a href="/" class="flex shrink-0 items-center gap-2.5" aria-label="Palude homepage">
       <Logo />
-      <span class="font-display text-xl font-extrabold tracking-tight text-[#101E2D]">
-        {SITE.name}<span class="text-[#C69B58]">.ir</span>
-      </span>
+      <span class="font-display text-xl font-extrabold tracking-tight text-[#101E2D]">Palude<span class="text-[#C69B58]">.ir</span></span>
     </a>
 
-    <!-- Desktop navigation -->
-    <nav
-      class="hidden items-center gap-0.5 xl:flex"
-      aria-label="Primary navigation"
-    >
-      <div class="group relative">
-        <a href="/export/" class="whitespace-nowrap rounded-md px-3 py-3 text-[13px] font-semibold text-[#344354] transition-colors hover:bg-[#F4F2ED] hover:text-[#A47A40]" aria-haspopup="true">
-          Products <span aria-hidden="true">▾</span>
-        </a>
-        <div class="invisible absolute left-0 top-full z-50 mt-1 max-h-[70vh] w-72 overflow-y-auto rounded-xl border border-[#E7E5DF] bg-white p-2 opacity-0 shadow-xl transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+    <nav class="hidden items-center gap-1 xl:flex" aria-label="Primary navigation">
+      <details class="group relative">
+        <summary class:list={['cursor-pointer list-none whitespace-nowrap rounded-lg px-3 py-3 text-[13px] font-semibold transition hover:bg-[#F4F2ED] hover:text-[#A47A40]', isActive('/export/') ? 'bg-[#F4F2ED] text-[#A47A40]' : 'text-[#344354]']}>
+          Products <span aria-hidden="true" class="ml-1 text-[10px]">▾</span>
+        </summary>
+        <div class="desktop-products-menu invisible absolute left-0 top-full z-50 mt-1 max-h-[72vh] w-80 overflow-y-auto rounded-xl border border-[#E7E5DF] bg-white p-2 opacity-0 shadow-xl transition">
+          <a href="/export/" class="mb-1 block rounded-lg bg-[#F7F4EE] px-4 py-3 text-sm font-bold text-[#8A642F]">All export products →</a>
           {CATEGORIES.map((category) => (
-            <a href={category.href} class="block rounded-lg px-4 py-3 text-sm font-semibold text-[#344354] hover:bg-[#F4F2ED] hover:text-[#A47A40]">
-              {category.label}
-            </a>
+            <a href={category.href} class="block rounded-lg px-4 py-2.5 text-sm font-medium text-[#344354] hover:bg-[#F4F2ED] hover:text-[#A47A40]">{category.label}</a>
           ))}
-          <a href="/export/urmia-apple-wholesale-supplier-b2b/" class="block rounded-lg px-4 py-3 text-sm font-semibold text-[#344354] hover:bg-[#F4F2ED] hover:text-[#A47A40]">Urmia Apple Wholesale Supplier</a>
-          <a href="/export/urmia-red-delicious-golden-apple-bulk/" class="block rounded-lg px-4 py-3 text-sm font-semibold text-[#344354] hover:bg-[#F4F2ED] hover:text-[#A47A40]">Red Delicious & Golden Apples</a>
-          <a href="/export/" class="mt-1 block border-t border-[#E7E5DF] px-4 py-3 text-sm font-bold text-[#A47A40]">View all export products →</a>
         </div>
-      </div>
+      </details>
 
-      <a href="/export/" class="block rounded-lg px-4 py-3 text-sm font-bold text-[#A47A40]">All Export Products</a>
-      {navigation.map((item) => (
-        <a
-          href={item.href}
-          aria-current={isActive(item.href) ? 'page' : undefined}
-          class:list={[
-            'whitespace-nowrap rounded-md px-3 py-3 text-[13px] font-semibold transition-colors',
-            item.href === '/iran-market-entry/'
-              ? 'rounded-full border border-[#C69B58] bg-[#FFF4D9] px-4 text-[#79531F] shadow-sm hover:bg-[#FCE7B5] hover:text-[#563A15]'
-              : isActive(item.href)
-                ? 'bg-[#F4F2ED] text-[#A47A40]'
-                : 'text-[#344354] hover:bg-[#F4F2ED] hover:text-[#A47A40]',
-          ]}
-        >
-          {item.label}
-        </a>
-      ))}
-
-      <a
-        href="/blog/"
-        aria-current={isActive('/blog/') ? 'page' : undefined}
-        class:list={[
-          'whitespace-nowrap rounded-md px-3 py-3 text-[13px] font-semibold transition-colors',
-          isActive('/blog/')
-            ? 'bg-[#F4F2ED] text-[#A47A40]'
-            : 'text-[#344354] hover:bg-[#F4F2ED] hover:text-[#A47A40]',
-        ]}
-      >
-        Insights
-      </a>
-
-      <a
-        href="/about/"
-        aria-current={isActive('/about/') ? 'page' : undefined}
-        class:list={[
-          'whitespace-nowrap rounded-md px-3 py-3 text-[13px] font-semibold transition-colors',
-          isActive('/about/')
-            ? 'bg-[#F4F2ED] text-[#A47A40]'
-            : 'text-[#344354] hover:bg-[#F4F2ED] hover:text-[#A47A40]',
-        ]}
-      >
-        About
-      </a>
+      <a href="/iran-market-entry/" aria-current={isActive('/iran-market-entry/') ? 'page' : undefined} class:list={['whitespace-nowrap rounded-lg px-3 py-3 text-[13px] font-semibold transition hover:bg-[#F4F2ED]', isActive('/iran-market-entry/') ? 'bg-[#F4F2ED] text-[#A47A40]' : 'text-[#344354]']}>Market Entry</a>
+      <a href="/blog/" aria-current={isActive('/blog/') ? 'page' : undefined} class:list={['whitespace-nowrap rounded-lg px-3 py-3 text-[13px] font-semibold transition hover:bg-[#F4F2ED]', isActive('/blog/') ? 'bg-[#F4F2ED] text-[#A47A40]' : 'text-[#344354]']}>Insights</a>
+      <a href="/about/" aria-current={isActive('/about/') ? 'page' : undefined} class:list={['whitespace-nowrap rounded-lg px-3 py-3 text-[13px] font-semibold transition hover:bg-[#F4F2ED]', isActive('/about/') ? 'bg-[#F4F2ED] text-[#A47A40]' : 'text-[#344354]']}>About</a>
+      <a href="/contact/" aria-current={isActive('/contact/') ? 'page' : undefined} class:list={['whitespace-nowrap rounded-lg px-3 py-3 text-[13px] font-semibold transition hover:bg-[#F4F2ED]', isActive('/contact/') ? 'bg-[#F4F2ED] text-[#A47A40]' : 'text-[#344354]']}>Contact</a>
     </nav>
 
-    <!-- Desktop CTA -->
-    <a
-      href="/request-a-quote/"
-      class="hidden shrink-0 items-center gap-2 rounded-md bg-[#101E2D] px-5 py-3.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#253B52] hover:shadow-lg lg:inline-flex"
-    >
-      Request a Quote
-      <span class="text-[#D5B477]">→</span>
+    <a href="/request-a-quote/" class="hidden shrink-0 items-center gap-2 rounded-lg bg-[#101E2D] px-5 py-3.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#253B52] lg:inline-flex">
+      Request a Quote <span class="text-[#D5B477]">→</span>
     </a>
 
-    <!-- Mobile menu button -->
-    <button
-      id="menu-toggle"
-      type="button"
-      class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E7E5DF] text-[#101E2D] transition hover:bg-[#F4F2ED] xl:hidden"
-      aria-label="Open navigation menu"
-      aria-expanded="false"
-      aria-controls="mobile-nav"
-    >
-      <svg
-        id="menu-icon"
-        xmlns="http://www.w3.org/2000/svg"
-        width="23"
-        height="23"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        aria-hidden="true"
-      >
-        <path d="M4 7h16M4 12h16M4 17h16" />
-      </svg>
-
-      <svg
-        id="close-icon"
-        class="hidden"
-        xmlns="http://www.w3.org/2000/svg"
-        width="23"
-        height="23"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        aria-hidden="true"
-      >
-        <path d="m18 6-12 12M6 6l12 12" />
-      </svg>
+    <button id="menu-toggle" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E7E5DF] text-[#101E2D] transition hover:bg-[#F4F2ED] xl:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+      <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      <svg id="close-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12" /></svg>
     </button>
   </div>
 
-  <!-- Mobile navigation -->
-  <nav
-    id="mobile-nav"
-    class="hidden border-t border-[#E7E5DF] bg-white shadow-xl xl:hidden"
-    aria-label="Mobile navigation"
-    aria-hidden="true"
-    inert
-  >
+  <nav id="mobile-nav" class="hidden border-t border-[#E7E5DF] bg-white shadow-xl xl:hidden" aria-label="Mobile navigation" aria-hidden="true" inert>
     <div class="container-wide space-y-1 py-4">
-
-      <div class="mb-3 rounded-xl border border-[#E7E5DF] bg-[#FAF9F6] p-3">
-        <p class="px-3 py-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#8B8F91]">All Products & Categories</p>
-        <a href="/export/" class="block rounded-lg px-3 py-2.5 text-sm font-extrabold text-[#A47A40] hover:bg-white">View All Export Products →</a>
+      <details class="rounded-xl border border-[#E7E5DF] bg-[#FAF9F6] p-2">
+        <summary class="cursor-pointer list-none rounded-lg px-3 py-3 text-sm font-extrabold text-[#101E2D]">Products & Categories <span class="float-right">＋</span></summary>
+        <a href="/export/" class="block rounded-lg px-3 py-2.5 text-sm font-bold text-[#A47A40]">View all export products →</a>
         {CATEGORIES.map((category) => (
-          <a href={category.href} class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#344354] hover:bg-white">
-            {category.label}
-          </a>
+          <a href={category.href} class="block rounded-lg px-3 py-2.5 text-sm font-medium text-[#344354] hover:bg-white">{category.label}</a>
         ))}
-        <a href="/export/urmia-apple-wholesale-supplier-b2b/" class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#344354] hover:bg-white">Urmia Apple Wholesale Supplier</a>
-        <a href="/export/urmia-red-delicious-golden-apple-bulk/" class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#344354] hover:bg-white">Red Delicious & Golden Apples</a>
-      </div>
-
-      {navigation.map((item) => (
-        <a
-          href={item.href}
-          aria-current={isActive(item.href) ? 'page' : undefined}
-          class:list={[
-            'block rounded-lg px-4 py-3 text-sm font-semibold transition-colors',
-            isActive(item.href)
-              ? 'bg-[#F4F2ED] text-[#A47A40]'
-              : 'text-[#344354] hover:bg-[#F4F2ED]',
-          ]}
-        >
-          {item.label}
-        </a>
-      ))}
-
-      <a
-        href="/blog/"
-        class="block rounded-lg px-4 py-3 text-sm font-semibold text-[#344354] hover:bg-[#F4F2ED]"
-      >
-        Insights & Guides
-      </a>
-
-      <a
-        href="/about/"
-        class="block rounded-lg px-4 py-3 text-sm font-semibold text-[#344354] hover:bg-[#F4F2ED]"
-      >
-        About Palude
-      </a>
-
-      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 rounded-xl bg-[#25D366] px-4 py-3.5 text-sm font-extrabold text-[#073B20] shadow-sm transition hover:bg-[#49E184]">
-        <span aria-hidden="true">◉</span>
-        Chat with Palude on WhatsApp ↗
-      </a>
-
-      <a
-        href="/request-a-quote/"
-        class="mt-3 flex items-center justify-center gap-2 rounded-lg bg-[#101E2D] px-5 py-4 text-sm font-bold text-white transition hover:bg-[#253B52]"
-      >
-        Request a Business Quote
-        <span class="text-[#D5B477]">→</span>
-      </a>
-
-      <p class="border-t border-[#E7E5DF] pt-4 text-center text-[10px] font-semibold tracking-[0.15em] text-[#8B8F91]">
-        IRANIAN EXPORT SOURCING & GLOBAL TRADE
-      </p>
+      </details>
+      <a href="/iran-market-entry/" class="block rounded-lg px-4 py-3 text-sm font-semibold text-[#344354] hover:bg-[#F4F2ED]">Iran Market Entry</a>
+      <a href="/blog/" class="block rounded-lg px-4 py-3 text-sm font-semibold text-[#344354] hover:bg-[#F4F2ED]">Insights & Guides</a>
+      <a href="/about/" class="block rounded-lg px-4 py-3 text-sm font-semibold text-[#344354] hover:bg-[#F4F2ED]">About Palude</a>
+      <a href="/contact/" class="block rounded-lg px-4 py-3 text-sm font-semibold text-[#344354] hover:bg-[#F4F2ED]">Contact</a>
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="mt-2 flex items-center justify-center rounded-xl bg-[#25D366] px-4 py-3.5 text-sm font-extrabold text-[#073B20]">WhatsApp ↗</a>
+      <a href="/request-a-quote/" class="mt-2 flex items-center justify-center gap-2 rounded-lg bg-[#101E2D] px-5 py-4 text-sm font-bold text-white">Request a Quote <span class="text-[#D5B477]">→</span></a>
     </div>
   </nav>
 </header>
+
+<style>
+  @media (min-width: 1280px) {
+    header details[open] > .desktop-products-menu { visibility: visible; opacity: 1; }
+  }
+</style>
 
 <script is:inline>
   (function () {
@@ -243,20 +84,14 @@ const whatsappUrl = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('H
     var nav = document.getElementById('mobile-nav');
     var menuIcon = document.getElementById('menu-icon');
     var closeIcon = document.getElementById('close-icon');
-
     if (!btn || !nav || !menuIcon || !closeIcon) return;
 
     function setMenu(open) {
       nav.classList.toggle('hidden', !open);
       nav.setAttribute('aria-hidden', String(!open));
       nav.inert = !open;
-
       btn.setAttribute('aria-expanded', String(open));
-      btn.setAttribute(
-        'aria-label',
-        open ? 'Close navigation menu' : 'Open navigation menu'
-      );
-
+      btn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
       menuIcon.classList.toggle('hidden', open);
       closeIcon.classList.toggle('hidden', !open);
     }
@@ -264,33 +99,17 @@ const whatsappUrl = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('H
     btn.addEventListener('click', function () {
       setMenu(btn.getAttribute('aria-expanded') !== 'true');
     });
-
     nav.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        setMenu(false);
-      });
+      link.addEventListener('click', function () { setMenu(false); });
     });
-
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') {
-        setMenu(false);
-      }
+      if (event.key === 'Escape') setMenu(false);
     });
-
     document.addEventListener('click', function (event) {
-      if (
-        btn.getAttribute('aria-expanded') === 'true' &&
-        !nav.contains(event.target) &&
-        !btn.contains(event.target)
-      ) {
-        setMenu(false);
-      }
+      if (btn.getAttribute('aria-expanded') === 'true' && !nav.contains(event.target) && !btn.contains(event.target)) setMenu(false);
     });
-
     window.addEventListener('resize', function () {
-      if (window.innerWidth >= 1280) {
-        setMenu(false);
-      }
+      if (window.innerWidth >= 1280) setMenu(false);
     });
   })();
 </script>

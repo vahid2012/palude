@@ -1,0 +1,9 @@
+name = "palude"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-25"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "palude-rfq"
+database_id = "722353dc-a000-4d4d-913b-d2ff17526655"
+preview_database_id = "9d3332cd-274b-4f22-9278-2c05ccd296ec"
