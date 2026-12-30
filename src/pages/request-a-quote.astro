@@ -96,6 +96,7 @@ const contactSchema = {
           <p class="mt-1.5 text-sm text-muted-foreground">Fields marked with * are required. We respond within one business day.</p>
 
           <form id="rfq-form" class="mt-6 space-y-5" novalidate>
+            <div class="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true"><label for="rfq-website">Leave this field empty</label><input id="rfq-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
             <div>
               <label for="rfq-name" class="block text-sm font-medium text-foreground">Full name *</label>
               <input id="rfq-name" name="name" type="text" required autocomplete="name"
@@ -150,6 +151,7 @@ const contactSchema = {
               <textarea id="rfq-message" name="message" rows="4" placeholder="Certifications, lead time, packaging, target price…"
                 class="mt-1.5 block w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground shadow-sm transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"></textarea>
             </div>
+            <label for="rfq-consent" class="flex items-start gap-2.5 text-xs leading-relaxed text-muted-foreground"><input id="rfq-consent" name="consent" type="checkbox" value="yes" required class="mt-0.5 h-4 w-4 rounded border-input text-primary focus:ring-primary" /><span>I agree that Palude may store and use the information above to review and respond to my business enquiry. I have read the <a href="/privacy/" target="_blank" rel="noopener" class="font-medium text-primary underline">Privacy Notice</a>. *</span></label>
             <button type="submit" class="w-full rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow">
               Submit RFQ
             </button>
@@ -175,31 +177,30 @@ const contactSchema = {
     var form = document.getElementById('rfq-form');
     var status = document.getElementById('rfq-status');
     if (!form || !status) return;
-    form.addEventListener('submit', function (e) {
+    form.addEventListener("submit", async function (e) {
       e.preventDefault();
-      if (!form.checkValidity()) {
-        status.textContent = 'Please complete the required fields (name, email, product, quantity, destination).';
-        status.classList.remove('hidden');
-        status.classList.add('bg-secondary');
-        return;
-      }
+      if (!form.checkValidity()) { form.reportValidity(); return; }
       var data = new FormData(form);
-      var product = data.get('product') || '';
-      var quantity = data.get('quantity') || '';
-      var destination = data.get('destination') || '';
-      var incoterm = data.get('incoterm') || 'Not specified';
-      var name = data.get('name') || '';
-      var email = data.get('email') || '';
-      var company = data.get('company') || '';
-      var body = 'Name: ' + name + '\nCompany: ' + company + '\nEmail: ' + email +
-        '\nProduct: ' + product + '\nQuantity: ' + quantity +
-        '\nDestination: ' + destination + '\nIncoterms: ' + incoterm +
-        '\n\n' + (data.get('message') || '');
-      var subject = 'RFQ — ' + product + ' / ' + quantity + ' / ' + destination;
-      var mailto = 'mailto:Sanat.abr@gmail.com' + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      status.textContent = 'Your email application should open with the RFQ prepared. Important: this website has not sent your request. Please press Send in your email application. If no email application opens, email Sanat.abr@gmail.com directly. Your form entries have been kept on this page.';
-      status.classList.remove('hidden');
-      window.location.href = mailto;
+      var payload = {
+        name: data.get('name') || '', company: data.get('company') || '', email: data.get('email') || '',
+        product: data.get('product') || '', quantity: data.get('quantity') || '', destination: data.get('destination') || '',
+        incoterm: data.get('incoterm') || '', message: data.get('message') || '', website: data.get('website') || '',
+        consent: data.get('consent') === 'yes'
+      };
+      var button = form.querySelector('button[type="submit"]');
+      if (button) { button.disabled = true; button.textContent = 'Submitting…'; }
+      status.classList.remove('hidden'); status.textContent = 'Submitting your request securely…';
+      try {
+        var response = await fetch('/api/rfq', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        var result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.error || 'We could not submit your request. Please try again.');
+        status.textContent = 'Thank you. Your RFQ has been securely recorded. Our team will review it and contact you at the email address provided.';
+        form.reset();
+      } catch (error) {
+        status.textContent = error instanceof Error ? error.message : 'Submission failed. Please email Sanat.abr@gmail.com.';
+      } finally {
+        if (button) { button.disabled = false; button.textContent = 'Submit RFQ'; }
+      }
     });
   })();
 </script>
