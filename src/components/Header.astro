@@ -29,7 +29,7 @@ const whatsappUrl = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('H
         <summary class:list={['cursor-pointer list-none whitespace-nowrap rounded-lg px-3 py-3 text-[13px] font-semibold transition hover:bg-[#F4F2ED] hover:text-[#A47A40]', isActive('/export/') ? 'bg-[#F4F2ED] text-[#A47A40]' : 'text-[#344354]']}>
           Products <span aria-hidden="true" class="ml-1 text-[10px]">▾</span>
         </summary>
-        <div class="invisible absolute left-0 top-full z-50 mt-1 max-h-[72vh] w-80 overflow-y-auto rounded-xl border border-[#E7E5DF] bg-white p-2 opacity-0 shadow-xl transition group-open:visible group-open:opacity-100">
+        <div class="desktop-products-menu invisible absolute left-0 top-full z-50 mt-1 max-h-[72vh] w-80 overflow-y-auto rounded-xl border border-[#E7E5DF] bg-white p-2 opacity-0 shadow-xl transition">
           <a href="/export/" class="mb-1 block rounded-lg bg-[#F7F4EE] px-4 py-3 text-sm font-bold text-[#8A642F]">All export products →</a>
           {CATEGORIES.map((category) => (
             <a href={category.href} class="block rounded-lg px-4 py-2.5 text-sm font-medium text-[#344354] hover:bg-[#F4F2ED] hover:text-[#A47A40]">{category.label}</a>
@@ -71,6 +71,12 @@ const whatsappUrl = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('H
     </div>
   </nav>
 </header>
+
+<style>
+  @media (min-width: 1280px) {
+    header details[open] > .desktop-products-menu { visibility: visible; opacity: 1; }
+  }
+</style>
 
 <script is:inline>
   (function () {
