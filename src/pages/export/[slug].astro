@@ -14,21 +14,47 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await post.render();
-
 const category = CATEGORIES.find((c) => c.href === `/export/${post.slug}/`);
 
-const title = post.data.title;
-const description = post.data.description;
+const seoOverrides = {
+  'iranian-bitumen-60-70-bulk-export': {
+    title: 'Iran Bitumen 60/70 & 80/100 Supplier | Bulk Export | Palude',
+    description: 'Iranian bitumen 60/70 and 80/100 sourcing for road contractors, asphalt plants and importers. Compare grades, ASTM tests, drums, jumbo bags, bulk shipment and export documentation.',
+    h1: 'Iranian Bitumen 60/70 & 80/100 for International Road Construction Buyers',
+    keywords: ['Iran bitumen supplier', 'Iranian bitumen exporter', 'bitumen 60/70 specification', 'bitumen 80/100 supplier', 'bulk bitumen export', 'petroleum bitumen HS 271320'],
+  },
+  'iranian-diesel-fuel-export': {
+    title: 'Iran Diesel & Gas Oil Export | Bulk Fuel Sourcing | Palude',
+    description: 'Diesel and gas oil sourcing information for qualified B2B buyers. Review fuel grades, sulfur limits, technical specifications, inspection, HS classification, logistics and legal trade checks.',
+    h1: 'Iranian Diesel & Gas Oil Export: Bulk Sourcing for B2B Buyers',
+    keywords: ['Iranian diesel export', 'Iran gas oil supplier', 'bulk gas oil sourcing', 'diesel fuel specification', 'industrial gas oil', 'diesel HS code 271019'],
+  },
+  'iranian-bread-export': {
+    title: 'Iranian Bread Export | Flatbread & Packaged Bakery | Palude',
+    description: 'Source Iranian flatbread and packaged bakery products for food importers and distributors. Review product formats, validated shelf life, food safety, private-label packaging and export logistics.',
+    h1: 'Iranian Bread Export: Flatbread, Packaged & Frozen Bakery Products',
+    keywords: ['Iranian bread export', 'Iranian flatbread supplier', 'Persian bread wholesale', 'packaged bread export', 'frozen bakery export from Iran', 'Iran bakery products supplier'],
+  },
+};
+
+const seo = seoOverrides[post.slug] || {};
+const title = seo.title || post.data.title;
+const description = seo.description || post.data.description;
+const h1 = seo.h1 || post.data.h1;
+const keywords = [...new Set([...post.data.keywords, ...(seo.keywords || [])])];
+const updatedTime = ['iranian-bitumen-60-70-bulk-export', 'iranian-diesel-fuel-export', 'iranian-bread-export'].includes(post.slug)
+  ? '2026-12-30T00:00:00.000Z'
+  : post.data.updatedDate?.toISOString();
 
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: post.data.h1,
-  description: post.data.description,
+  headline: h1,
+  description,
   image: post.data.heroImage,
   datePublished: post.data.publishDate.toISOString(),
-  ...(post.data.updatedDate ? { dateModified: post.data.updatedDate.toISOString() } : {}),
-  author: { '@type': 'Organization', name: 'Palude' },
+  ...(updatedTime ? { dateModified: updatedTime } : {}),
+  author: { '@type': 'Organization', name: 'Palude', url: 'https://palude.ir/about/' },
   publisher: {
     '@type': 'Organization',
     name: 'Palude',
@@ -36,10 +62,70 @@ const articleSchema = {
   },
   mainEntityOfPage: `https://palude.ir/export/${post.slug}/`,
   articleSection: post.data.category,
-  keywords: post.data.keywords.join(', '),
+  keywords: keywords.join(', '),
+  about: post.slug === 'iranian-bitumen-60-70-bulk-export'
+    ? [{ '@type': 'Thing', name: 'Petroleum bitumen' }, { '@type': 'Thing', name: 'Penetration grade bitumen 60/70 and 80/100' }, { '@type': 'Thing', name: 'Road construction materials' }]
+    : post.slug === 'iranian-diesel-fuel-export'
+      ? [{ '@type': 'Thing', name: 'Diesel fuel' }, { '@type': 'Thing', name: 'Gas oil' }, { '@type': 'Thing', name: 'Petroleum products trade' }]
+      : post.slug === 'iranian-bread-export'
+        ? [{ '@type': 'Thing', name: 'Iranian bread' }, { '@type': 'Thing', name: 'Flatbread' }, { '@type': 'Thing', name: 'Packaged bakery products' }]
+        : undefined,
 };
 
-const ogType: 'article' = 'article';
+const pageFaqs = {
+  'iranian-bitumen-60-70-bulk-export': [
+    { q: 'What is the difference between bitumen 60/70 and 80/100?', a: 'Bitumen 60/70 has a lower penetration range and is harder than 80/100. The appropriate grade depends on the project specification, climate, pavement design and applicable national standard.' },
+    { q: 'What documents should an importer request for Iranian bitumen?', a: 'Request a current technical data sheet, lot-specific certificate of analysis or refinery test certificate, safety data sheet, agreed inspection report and shipment documents required by the destination. Confirm origin documentation and legal eligibility independently.' },
+    { q: 'Is HS 271320 the final customs code for every bitumen product?', a: 'No. HS 271320 is the six-digit international subheading generally used for petroleum bitumen. Emulsions, cutbacks, mixtures and other preparations may be classified differently, and national tariff lines may add digits.' },
+    { q: 'Can bitumen be shipped in drums, jumbo bags or bulk?', a: 'These are possible packing formats, subject to product temperature, carrier acceptance, handling equipment, route, destination facilities and the buyer’s unloading capability.' },
+    { q: 'How can I request a bitumen quotation?', a: 'Provide grade, governing specification, quantity, packaging, destination port or border point, delivery term, inspection requirements and registered buyer details. Any offer remains subject to verified availability and compliance review.' },
+  ],
+  'iranian-diesel-fuel-export': [
+    { q: 'Are diesel and gas oil the same product?', a: 'The terms overlap in trade usage but do not define one universal specification. Automotive diesel, industrial gas oil and marine gas oil can have different properties and acceptance standards. State the intended use and required standard.' },
+    { q: 'Which diesel specifications should a bulk buyer provide?', a: 'At minimum, identify sulfur limit, density reference temperature, viscosity, cetane requirement where applicable, flash point, distillation range, cold-flow properties, water and sediment limits, and the governing standard.' },
+    { q: 'What is the HS code for diesel fuel?', a: 'HS 2710.19 is an indicative six-digit subheading used for many other petroleum oils, including some gas oils. The exact classification depends on composition, sulfur, biodiesel content, use and the destination tariff schedule.' },
+    { q: 'What information is needed for a bulk gas oil enquiry?', a: 'Provide grade, complete specification, quantity, destination and discharge point, delivery window, intended end use, inspection requirements, buyer company information and import authorisations where required.' },
+    { q: 'Can Palude arrange a transaction without compliance checks?', a: 'No. Any Iran-origin petroleum enquiry is subject to documented supply authority and screening of the product, parties, beneficial owners, banks, carriers, insurers, route, end use and destination under applicable law.' },
+  ],
+  'iranian-bread-export': [
+    { q: 'Which Iranian bread products can be considered for export?', a: 'Potential formats include traditional flatbreads, packaged ambient bread, crisp or dried bread products, frozen baked goods and frozen dough. Actual availability depends on the producer and the product’s export eligibility.' },
+    { q: 'How is shelf life established for export bread?', a: 'Shelf life must be validated for the actual recipe, process and packaging under defined storage conditions. Importers should request supporting test data and a clear storage and date-coding specification rather than relying on a generic estimate.' },
+    { q: 'Does all Iranian flatbread use HS code 1905.90?', a: 'Not necessarily. Classification depends on ingredients, moisture, processing, whether the bread is toasted or crisp, product presentation and the importing country tariff. Confirm the code with a qualified customs broker.' },
+    { q: 'Can Iranian bread be shipped without refrigeration?', a: 'Some validated shelf-stable products may travel at ambient temperature. Frozen bread and dough require an uninterrupted cold chain. The correct method depends on validated shelf life, packaging and transit conditions.' },
+    { q: 'What should a private-label bread buyer specify?', a: 'Provide recipe and allergen limits, dimensions, unit weight, pack size, units per carton, target languages, nutrition-label rules, barcode and artwork requirements, shelf-life target, storage conditions and destination.' },
+  ],
+};
+
+const faqs = pageFaqs[post.slug] || [];
+const faqSchema = faqs.length ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+} : undefined;
+
+const externalResources = {
+  'iranian-bitumen-60-70-bulk-export': [
+    { label: 'MrExporter', href: 'https://mrexporter.ir/', note: 'Iranian export product catalogue and commodity sourcing information' },
+    { label: 'HubSourcing.ir', href: 'https://hubsourcing.ir/en/', note: 'Iran-focused B2B sourcing and supplier discovery network' },
+    { label: 'Kotajyar.ir', href: 'https://kotajyar.ir/', note: 'Commercial request registration and export-import coordination' },
+  ],
+  'iranian-diesel-fuel-export': [
+    { label: 'MrExporter', href: 'https://mrexporter.ir/', note: 'Related Iranian energy and export product information' },
+    { label: 'Kotajyar.ir', href: 'https://kotajyar.ir/', note: 'Commercial request registration and export-import coordination' },
+  ],
+  'iranian-bread-export': [
+    { label: 'HubSourcing.ir', href: 'https://hubsourcing.ir/en/', note: 'Iran-focused B2B sourcing and supplier discovery network' },
+    { label: 'MeImporter.ir', href: 'https://meimporter.ir/', note: 'Related trade resource' },
+    { label: 'Kotajyar.ir', href: 'https://kotajyar.ir/', note: 'Commercial request registration and export-import coordination' },
+  ],
+};
+
+const resources = externalResources[post.slug] || [];
+const jsonLd = [articleSchema, ...(faqSchema ? [faqSchema] : [])];
 ---
 
 <Layout
@@ -47,10 +133,10 @@ const ogType: 'article' = 'article';
   description={description}
   canonical={`/export/${post.slug}/`}
   ogImage={post.data.heroImage}
-  ogType={ogType}
+  ogType="article"
   publishedTime={post.data.publishDate.toISOString()}
-  modifiedTime={post.data.updatedDate?.toISOString()}
-  jsonLd={articleSchema}
+  modifiedTime={updatedTime}
+  jsonLd={jsonLd}
 >
   <Breadcrumbs
     items={[
@@ -60,14 +146,13 @@ const ogType: 'article' = 'article';
   />
 
   <article class="container-wide pt-8">
-    <!-- Hero -->
     <header class="mx-auto max-w-3xl text-center">
       <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-accent">{post.data.category}</p>
       <h1 class="font-display text-4xl font-extrabold leading-tight text-foreground text-balance sm:text-5xl">
-        {post.data.h1}
+        {h1}
       </h1>
       <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-foreground/80 text-pretty">
-        {post.data.description}
+        {description}
       </p>
     </header>
 
@@ -85,7 +170,6 @@ const ogType: 'article' = 'article';
       </figcaption>
     </figure>
 
-    <!-- Quick spec strip -->
     <dl class="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-3">
       <div class="rounded-xl border border-border bg-background p-4 text-center shadow-sm">
         <dt class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Origin</dt>
@@ -101,7 +185,6 @@ const ogType: 'article' = 'article';
       </div>
     </dl>
 
-    <!-- International trade classification -->
     {post.data.hsCode && (
       <section class="mx-auto mt-8 max-w-3xl overflow-hidden rounded-2xl border border-[#D9C8A7] bg-[#FBF8F1] shadow-sm" aria-labelledby="hs-code-title">
         <div class="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
@@ -116,29 +199,125 @@ const ogType: 'article' = 'article';
           </div>
         </div>
         <p class="border-t border-[#E7D9BF] px-5 py-3 text-xs leading-6 text-[#5F6872] sm:px-6">
-          {post.data.hsCodeNote || 'This is an indicative international heading, not a customs ruling. The final tariff line depends on the exact product composition, form, processing, technical specifications and the importing country schedule. Confirm classification with the destination customs authority or a licensed customs broker before shipment.'}
+          {post.data.hsCodeNote || 'This is an indicative international heading, not a customs ruling. Confirm the final classification with the destination customs authority or a licensed customs broker.'}
         </p>
       </section>
     )}
 
-    <!-- Body -->
     <div class="container-prose prose-palude mt-12">
       <Content />
     </div>
 
-    <!-- CTA -->
+    {post.slug === 'iranian-bitumen-60-70-bulk-export' && (
+      <section class="container-prose prose-palude mt-10" aria-labelledby="bitumen-selection">
+        <h2 id="bitumen-selection">Bitumen 60/70 vs 80/100: buyer selection checklist</h2>
+        <p>Both are penetration grades, but they are not interchangeable. Confirm the project engineer’s specification and the governing standard before choosing a grade or comparing quotations.</p>
+        <div class="not-prose overflow-x-auto rounded-xl border border-border">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-secondary/70"><tr><th class="p-3">Buyer question</th><th class="p-3">60/70</th><th class="p-3">80/100</th></tr></thead>
+            <tbody>
+              <tr class="border-t border-border"><th class="p-3">Penetration range</th><td class="p-3">60–70 (0.1 mm)</td><td class="p-3">80–100 (0.1 mm)</td></tr>
+              <tr class="border-t border-border"><th class="p-3">Relative hardness</th><td class="p-3">Harder grade</td><td class="p-3">Softer grade</td></tr>
+              <tr class="border-t border-border"><th class="p-3">Final selection</th><td class="p-3" colspan="2">Must follow pavement design, climate, traffic, test results and the destination specification.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Before comparing a bulk bitumen quotation</h3>
+        <ul>
+          <li>Compare the same penetration grade and the same test standard.</li>
+          <li>Request a recent, lot-specific certificate of analysis; do not rely on a generic brochure.</li>
+          <li>Compare net cargo weight, packaging, loading location, delivery basis and destination charges separately.</li>
+          <li>Confirm carrier acceptance, temperature and unloading requirements for drums, jumbo bags or bulk.</li>
+          <li>Complete destination, counterparty, banking, shipping and end-use compliance checks before commitment.</li>
+        </ul>
+      </section>
+    )}
+
+    {post.slug === 'iranian-diesel-fuel-export' && (
+      <section class="container-prose prose-palude mt-10" aria-labelledby="diesel-buyer-spec">
+        <h2 id="diesel-buyer-spec">Bulk diesel and gas oil: specification checklist for importers</h2>
+        <p>“Diesel” is not a complete purchase specification. An importer should identify the intended application and provide the required product standard before asking suppliers to quote.</p>
+        <div class="not-prose overflow-x-auto rounded-xl border border-border">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-secondary/70"><tr><th class="p-3">Product description</th><th class="p-3">What the buyer must define</th></tr></thead>
+            <tbody>
+              <tr class="border-t border-border"><th class="p-3">Automotive diesel</th><td class="p-3">Destination fuel standard, sulfur limit, cetane requirement, density, cold-flow properties and emissions-market rules.</td></tr>
+              <tr class="border-t border-border"><th class="p-3">Industrial gas oil</th><td class="p-3">Equipment requirements, viscosity, flash point, sulfur limit, combustion requirements and operating conditions.</td></tr>
+              <tr class="border-t border-border"><th class="p-3">Marine gas oil</th><td class="p-3">Applicable marine fuel standard, sulfur limit, vessel requirements, sampling and bunker delivery documentation.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Minimum information for a serious fuel enquiry</h3>
+        <ul>
+          <li>Exact product name and governing specification, not simply “standard diesel”.</li>
+          <li>Complete technical limits and acceptable testing methods.</li>
+          <li>One-off or monthly quantity, delivery window and destination terminal or port.</li>
+          <li>Inspection location, independent inspector and certificate requirements.</li>
+          <li>Buyer registration, intended end use, import authorisations and compliance information.</li>
+        </ul>
+        <p>Iran-origin petroleum trade can be restricted by the laws applicable to the product, parties, banks, insurers, carriers and destination. Palude does not facilitate sanctions evasion or concealed-origin transactions; no supply or route should be represented as available until independently cleared.</p>
+      </section>
+    )}
+
+    {post.slug === 'iranian-bread-export' && (
+      <section class="container-prose prose-palude mt-10" aria-labelledby="bread-format-guide">
+        <h2 id="bread-format-guide">Iranian flatbread and bakery export: choose the right product format</h2>
+        <p>For export procurement, define the bread format before discussing price. Recipe, moisture, packaging and storage conditions determine whether a product can complete the route with acceptable quality and remaining shelf life.</p>
+        <div class="not-prose overflow-x-auto rounded-xl border border-border">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-secondary/70"><tr><th class="p-3">Format</th><th class="p-3">Key buyer checks</th><th class="p-3">Typical logistics consideration</th></tr></thead>
+            <tbody>
+              <tr class="border-t border-border"><th class="p-3">Traditional flatbread</th><td class="p-3">Recipe, dimensions, unit weight, moisture, packaging and validated shelf life.</td><td class="p-3">Ambient transport only when product and packaging validation support it.</td></tr>
+              <tr class="border-t border-border"><th class="p-3">Packaged shelf-stable bread</th><td class="p-3">Barrier properties, seal integrity, date coding, allergens and label compliance.</td><td class="p-3">Protect from heat, humidity, crushing and package damage.</td></tr>
+              <tr class="border-t border-border"><th class="p-3">Frozen bread or dough</th><td class="p-3">Freezing process, storage temperature, thawing instructions and product stability.</td><td class="p-3">Uninterrupted cold chain and temperature records are required.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Documents and data to request from the bakery</h3>
+        <ul>
+          <li>Product specification, ingredient list and allergen declaration.</li>
+          <li>Validated shelf-life statement and supporting microbiological or stability tests where appropriate.</li>
+          <li>Food safety plan and applicable certificates, with scope and validity checked.</li>
+          <li>Packaging specification, carton configuration, net weight and date-coding format.</li>
+          <li>Destination-language label artwork and applicable nutrition and origin declarations.</li>
+        </ul>
+      </section>
+    )}
+
+    {faqs.length > 0 && (
+      <section class="container-prose mt-10 rounded-2xl border border-border p-6 sm:p-8" aria-labelledby="buyer-faq">
+        <h2 id="buyer-faq" class="font-display text-2xl font-bold text-foreground">Frequently asked questions</h2>
+        <div class="mt-5 divide-y divide-border">
+          {faqs.map((item) => (
+            <details class="py-4">
+              <summary class="cursor-pointer font-semibold text-foreground">{item.q}</summary>
+              <p class="mt-3 leading-relaxed text-foreground/80">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {resources.length > 0 && (
+      <aside class="container-prose mt-10 rounded-2xl bg-secondary/50 p-6 sm:p-8" aria-labelledby="related-trade-resources">
+        <h2 id="related-trade-resources" class="font-display text-xl font-bold text-foreground">Related trade resources</h2>
+        <p class="mt-2 text-sm leading-relaxed text-foreground/75">These independent or related platforms cover complementary trade and sourcing topics. Their information and services should be assessed separately for each enquiry.</p>
+        <ul class="mt-4 space-y-2 text-sm">
+          {resources.map((resource) => (
+            <li><a href={resource.href} target="_blank" rel="noopener noreferrer" class="font-semibold text-primary underline underline-offset-4">{resource.label}</a><span class="text-foreground/75"> — {resource.note}</span></li>
+          ))}
+        </ul>
+      </aside>
+    )}
+
     <div class="container-prose mt-12 rounded-2xl border border-border bg-secondary/50 p-6 text-center sm:p-8">
       <h2 class="font-display text-2xl font-bold text-foreground">Request a quote for this vertical</h2>
-      <p class="mt-3 text-foreground/80">
-        Share your grade, volume, destination port and certification requirements. A sourcing
-        advisor responds within one business day.
-      </p>
-      <a href="/contact/" class="mt-5 inline-flex rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow">
+      <p class="mt-3 text-foreground/80">Share your product specification, volume, destination and documentation requirements. A sourcing advisor will review the enquiry, subject to availability and compliance checks.</p>
+      <a href="/request-a-quote/" class="mt-5 inline-flex rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow">
         Request a sourcing quote
       </a>
     </div>
 
-    <!-- Related verticals -->
     {category && (
       <aside class="container-wide mt-16 border-t border-border pt-12">
         <h2 class="font-display text-2xl font-bold text-foreground">Related Iranian export verticals</h2>
