@@ -6,7 +6,7 @@ export const SITE = {
   tagline: 'Iranian Export & Wholesale Sourcing for International B2B Buyers',
   description:
     'Palude connects international B2B buyers with Iranian product sourcing opportunities across agriculture, food, Persian carpets, natural stone, petrochemicals, refined fuels, copper and bakery products. Services include export enquiry coordination and Iran market-entry research, subject to product availability and legal eligibility.',
-  email: 'info@palude.ir',
+  email: 'Sanat.abr@gmail.com',
   phoneDisplay: '09143403431',
   phoneE164: '+989143403431',
   whatsapp: '989143403431',
