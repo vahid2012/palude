@@ -4,9 +4,9 @@ import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { CATEGORIES, IMAGES, SITE } from '../data/site.ts';
 
-const title = 'Iranian Export Supplier & Global B2B Sourcing | Palude';
+const title = 'Iran Exporter & B2B Sourcing Partner | Iranian Products | Palude';
 const description =
-  'Source Iranian agricultural products, food, carpets, natural stone, petrochemicals, fuels and copper. Palude supports international B2B buyers with product sourcing, export coordination and market-entry services.';
+  'Palude is an Iran-based export and B2B sourcing partner for international buyers. Explore Iranian saffron, pistachios, dates, stone, carpets, petrochemicals and metals, with supplier sourcing and export coordination.';
 
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -16,6 +16,21 @@ const websiteSchema = {
   url: SITE.url,
   description,
   inLanguage: 'en',
+};
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Palude',
+  url: SITE.url,
+  email: SITE.email,
+  telephone: SITE.phoneE164,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Urmia',
+    addressRegion: 'West Azerbaijan',
+    addressCountry: 'IR',
+  },
 };
 
 const processSteps = [
@@ -169,7 +184,7 @@ const articles = [
 ];
 ---
 
-<Layout title={title} description={description} jsonLd={websiteSchema}>
+<Layout title={title} description={description} jsonLd={[websiteSchema, organizationSchema]}>
   <Breadcrumbs items={[]} />
 
   <!-- HERO -->
@@ -198,20 +213,20 @@ const articles = [
         </div>
 
         <h1 class="font-display text-4xl font-extrabold leading-[1.15] tracking-tight text-white text-balance sm:text-5xl lg:text-6xl">
-          Iranian Products,
-          <span class="text-[#D5B477]">Sourced for Global B2B Buyers</span>
+          Iranian Export Supply & Sourcing,
+          <span class="text-[#D5B477]">Built Around Your Business</span>
         </h1>
 
         <p class="mt-7 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
-          Discover Iranian saffron, pistachios, dates, apples, Persian carpets, natural stone, polyethylene, diesel, jet fuel, copper and bakery products. Palude helps international B2B buyers explore sourcing, export coordination and Iran market-entry services, subject to product availability and legal eligibility.
+          Palude works as both a direct exporter for selected products and a sourcing partner connecting international buyers with suitable Iranian producers and suppliers. Explore agricultural goods, food, Persian carpets, natural stone, petrochemicals and metals, with product-specific export coordination subject to availability, due diligence and applicable trade rules.
         </p>
 
         <div class="mt-9 flex flex-col gap-3 sm:flex-row">
           <a
-            href="/contact/"
+            href="/request-a-quote/"
             class="inline-flex min-h-14 items-center justify-center rounded-lg bg-[#C69B58] px-8 py-4 text-sm font-bold text-[#101E2D] shadow-xl transition hover:bg-[#D8B77E]"
           >
-            Request a Business Quote
+            Submit an RFQ
             <span class="ml-3 text-lg">→</span>
           </a>
 
@@ -292,7 +307,7 @@ const articles = [
         </p>
 
         <p class="mt-4 text-base leading-8 text-foreground/75">
-          Palude focuses on connecting overseas buyers with sourcing opportunities in Iran. We work across different product categories, helping buyers define requirements, explore supply options and coordinate the export process.
+          Palude operates through two clearly defined commercial routes: direct export for selected products where supply and export arrangements are confirmed, and supplier sourcing for buyers who need a suitable Iranian producer. The role, product specifications, availability, commercial terms and export responsibilities are clarified for each enquiry before any commitment.
         </p>
 
         <a
